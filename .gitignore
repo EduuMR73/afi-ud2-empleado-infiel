@@ -1,0 +1,105 @@
+# ============================================================
+# EVIDENCIA: NUNCA se sube (el repo es público; subirla = 0)
+# ============================================================
+
+# Imágenes de disco y contenedores
+*.img
+*.dd
+*.raw
+*.bin
+*.iso
+*.E0?
+*.Ex0?
+*.L0?
+*.s01
+*.ad1
+*.aff
+*.aff4
+*.vmdk
+*.vhd
+*.vhdx
+*.zip
+*.7z
+*.rar
+
+# Colmenas del registro y sus logs
+SAM
+SYSTEM
+SOFTWARE
+SECURITY
+DEFAULT
+NTUSER.DAT
+NTUSER.dat
+ntuser.dat
+UsrClass.dat
+*.hve
+*.LOG1
+*.LOG2
+*.regtrans-ms
+*.blf
+
+# Eventos, Prefetch, accesos directos y bases de datos del sistema
+*.evtx
+*.pf
+*.lnk
+*.automaticDestinations-ms
+*.customDestinations-ms
+*.db
+*.sqlite
+*.sqlite3
+*.edb
+*.dat
+
+# Navegadores: bases de datos SIN extensión (Chrome/Edge) y ficheros de Firefox
+History
+History-journal
+Cookies
+Login?Data
+Web?Data
+Top?Sites
+Shortcuts
+Favicons
+Visited?Links
+Network?Action?Predictor
+Local?State
+Preferences
+logins.json
+sessionstore.jsonlz4
+*.jsonlz4
+
+# Correo
+*.pst
+*.ost
+*.eml
+*.msg
+*.mbox
+
+# Ficheros exportados de la imagen (documentos, CSV...): van en una carpeta local
+exportados/
+export/
+Export/
+
+# ============================================================
+# Casos de Autopsy y salidas de herramientas (pesados y con datos de la imagen)
+# ============================================================
+*.aut
+autopsy.db
+ModuleOutput/
+Reports/
+Temp/
+Log/
+*.csv
+
+# ============================================================
+# Hashes de la evidencia: se apuntan en las notas y en el registro, no hacen falta ficheros
+# ============================================================
+*.sha256
+*.md5
+
+# ============================================================
+# Sistema
+# ============================================================
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
