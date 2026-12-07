@@ -22,6 +22,7 @@ Análisis Forense Informático · UD2 · IES Rafael Alberti · Grupo 4
 | [Registro de custodia](registro-custodia.pdf) | Registro de la evidencia desde la entrega de Alan, firmado |
 | [Notas de trabajo](notas/) | El cuaderno de análisis de cada integrante |
 | [Capturas](capturas/) | Capturas que prueban cada hallazgo, con el caso de Autopsy visible |
+| [Scripts](scripts/) | Scripts propios citados en el anexo, para reproducir cada hallazgo (solo leen la imagen) |
 
 ## Reglas del repositorio
 

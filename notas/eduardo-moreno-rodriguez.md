@@ -106,6 +106,8 @@ En el bloque de código, el comando y lo que salió (líneas de menos de 100 car
 | `marcar.py` | Marcar las capturas (recuadros, etiquetas y pie) | `565d47bdc74e4b0395efcff646709a9539c4bb5246edc582ba923dc4e4d807db` |
 | `lineas.py` | Coordenadas de las líneas de texto de una captura | `dfe23bb74fa0f1257a40fa83090ad53e504a90b91810d05298abbf5d0e4be0bb` |
 | `rellenar_custodia.py` | Rellenar el registro de custodia | `910c32606e6b94c46c7df10b757b6310a648ddf792e722b949dcadcff75b552f` |
+| `leer_cache_chromium.py` (v1.1) | Leer entradas de la caché de bloques de Chromium/Opera (clave, hora de creación, cabeceras y cuerpo) · *añadido el 07/12 a las 19:01 CET, ver la nota de esa hora* | `b636a0c8c400bc2f5269448ae37f3d1a9b7ab1ec8de7fe3fd58dbc06478ebcbc` |
+| `cajas.py` | Detectar los recuadros rojos y verdes de una captura marcada, para volver a marcarla · *copiado del directorio temporal el 07/12 a las 18:59 CET* | `177ff445a370bccffe33c0a1d99f5433009b7c9fab94f355dd69cea6a432a03a` |
 
 ---
 
@@ -770,7 +772,7 @@ $ python -I: decodificar F (offsets de la estructura F del SAM)
 - **Contraste con Security.evtx (EvtxECmd):** hay **16** inicios de sesión interactivos distintos (4624 tipo 2) de Richard, del 2023-02-20 18:33:01 al 2023-02-22 13:55:18: **el mismo número que guarda el SAM**. El último fallo (4625, 2023-02-20 22:54:47.050) coincide con el campo 0x28 en 2 ms. Hay otros dos 4625 de Richard (2023-02-20 18:38:35 y 18:41:02): contraseña equivocada al teclear.
 - El RID 1001 está dentro de `F` (0x30), así que no hace falta el tipo del valor de `Names\Richard` (RECmd lo da como «RegUnknown», sin el número).
 - **Respuesta a P2:** el usuario de Richard era la cuenta local **`Richard`** (SID …-1001), la única cuenta de una persona en el equipo, creada el 2023-02-20 a las 18:33:00 UTC. Inició sesión 16 veces, y la última fue el **2023-02-22 a las 13:55:18 UTC (14:55:18 hora local)**; la cerró a las 21:56:40 UTC. Fuentes: SAM (Autopsy y RECmd) y Security.evtx (EvtxECmd).
-- **Pista nueva, sin analizar:** un 4625 de red (tipo 3) contra la cuenta **`Invitado`** el 2023-02-22 a las 13:53:00 UTC, justo cuando el equipo se renombra a LADRONERA. [Pendiente: de dónde vino (dirección de origen) y si tiene relación con P8.]
+- **Pista nueva, sin analizar:** un 4625 de red (tipo 3) contra la cuenta **`Invitado`** el 2023-02-22 a las 13:53:00 UTC, justo cuando el equipo se renombra a LADRONERA. [Pendiente: de dónde vino (dirección de origen) y si tiene relación con P8.] → Resuelto el 07/12 a las 22:29 (entrada de esa hora): sale de `explorer.exe` en la sesión de Richard, sin dirección remota, y `Invitado` está deshabilitada. No tiene relación con la P8.
 - [Pendiente: identificar las otras dos cuentas que lista Autopsy en OS Accounts.] → Hecho a las 19:13 (entrada siguiente).
 - **19:09:** repetí el comando de RECmd en mi Git Bash: misma salida. Captura `capturas/p2-05-recmd-sam-f.png` (marcada). Hice otras dos con el resto de la salida (`p2-05b`, `SupplementalCredentials`, y `p2-05c`, `ResetData`): se guardan con su hash pero **no se publican**, porque contienen credenciales cifradas y las preguntas de seguridad de la cuenta, que no responden a nada del encargo.
 
@@ -1289,11 +1291,11 @@ $ RECmd.exe (2.0.0.0) -f export\registro\NTUSER.DAT --bn BatchExamples\Kroll_Bat
 
 | Día | Hora local | Qué hizo | Fuente 1 (historial web) | Fuente 2 | Captura |
 |---|---|---|---|---|---|
-| Lun 20/02 | 20:11-21:17 | Noticias del Barça (Mundo Deportivo) | Opera | SRUM: Opera en uso | — |
+| Lun 20/02 | 19:43-21:17 *(decía 20:11; corregido el 07/12 a las 19:20 CET)* | Búsqueda «mundo deportivo» y noticias del Barça (Mundo Deportivo) | Opera | SRUM: Opera en uso | — |
 | Lun 20/02 → Mar 21/02 | 23:55-02:37 | Lista de heavy metal en YouTube | Opera | SRUM: Opera recibe 161 y 102 MB | — |
-| **Mar 21/02** | **14:11-18:51** | **Fútbol**: Marca, Sport y una lista de entrevistas del Barça en YouTube (un vídeo cada ~20 min) | Opera | **SRUM: Opera recibe 319, 400, 400, 427 y 284 MB** en los intervalos que acaban a las 14:10, 15:12, 16:12, 17:14 y 18:14 UTC | p5-03b |
+| **Mar 21/02** | **14:11-18:51** | **Fútbol**: Marca, Sport y una lista de entrevistas del Barça en YouTube (un vídeo cada ~20 min) | Opera | **SRUM: Opera recibe 319, 399, 400, 427 y 284 MB** *(decía 319, 400…; corregido el 07/12 a las 21:38 CET)* en los intervalos que acaban a las 14:10, 15:12, 16:12, 17:14 y 18:14 UTC | p5-03b |
 | Mié 22/02 | 00:19-01:50 | Fútbol (Sport) y rock clásico | Opera | SRUM | — |
-| **Mié 22/02** | **15:11-18:00** | **Rock**: unas 25 canciones de una lista de YouTube | Opera | **SRUM: Opera recibe 85, 240, 195 y 56 MB** (intervalos de 14:55, 15:55, 16:57 y 17:57 UTC) | p5-04, p5-06, p5-07, p5-08 |
+| **Mié 22/02** | **15:11-18:00** | **Rock**: unas 25 canciones de una lista de YouTube | Opera | **SRUM: Opera recibe 85, 241, 195 y 56 MB** *(decía 240; corregido el 07/12 a las 21:38 CET)* (intervalos de 14:55, 15:55, 16:57 y 17:57 UTC) | p5-04, p5-06, p5-07, p5-08 |
 | **Mié 22/02** | **15:29:30-15:29:44** | **Película**: busca «trabajo basura español download» y abre rebeldemule, cine24h y cuevana | Firefox | Web Form Autofill: la misma búsqueda (nota de las 21:17) | p5-04 |
 | **Mié 22/02** | **15:34:08-15:34:10** | Busca «vlc» en Bing y **descarga VLC 3.0.18** | Edge | **Prefetch**: el instalador arranca a las 14:34:35 UTC | p5-05 |
 | **Mié 22/02** | **15:39:28-15:41:12** (la última redirección, a las 15:41:16) | Entra **cuatro** veces en **hqq.to** (reproductor de streaming) desde cine24h (15:39:28, 15:39:31, 15:39:34 y 15:41:12), y cada vez lo redirige a publicidad (phumpauk, eToro, Bershka…) | Firefox | SRUM: Firefox recibe 74 MB en el intervalo de 14:55 UTC | p5-05, p5-06 |
@@ -1305,7 +1307,8 @@ $ RECmd.exe (2.0.0.0) -f export\registro\NTUSER.DAT --bn BatchExamples\Kroll_Bat
   - **Rock**: el miércoles 22/02, **de 15:11 a 18:00**, una lista de YouTube.
   - **Películas**: el miércoles a las **15:29** busca «Trabajo basura» (*Office Space*, 1999) para descargarla o verla online; a las 15:34 descarga e instala VLC y entre las 15:39 y las 15:41 entra cuatro veces al streaming de hqq.to, que lo redirige a publicidad. **VLC se abrió una vez, a las 17:25.**
   - *Corrección del 07/12 a las 18:14 CET: aquí y en la tabla ponía «tres veces» y «15:41:16». En `Export\web-history.csv` (Autopsy) hay cuatro filas de hqq.to, a las 14:39:28, 14:39:31, 14:39:34 y 14:41:12 UTC. Las 14:41:16 UTC son la última redirección (bershka.com), no una entrada en hqq.to.*
-  - Por la tarde-noche y de madrugada (lunes de 20:11 a martes 02:37, y miércoles de 00:19 a 01:50) también hay fútbol y rock; eso queda **fuera de cualquier horario**.
+  - Por la tarde-noche y de madrugada (lunes de 19:43 *(decía 20:11; misma corrección que la tabla, marca añadida el 07/12 a las 22:34 CET)* a martes 02:37, y miércoles de 00:19 a 01:50) también hay fútbol y rock; eso queda **fuera de cualquier horario**.
+  - *Corrección del 07/12 a las 19:20 CET (puesta en común con las notas de Sergio): el fútbol del lunes empieza antes de lo que ponía («20:11»). En `Export\web-history.csv` (Autopsy), Opera busca «mundo deportivo» en Google a las **18:43:30 UTC** (19:43:30 local) y entra en mundodeportivo.com a las 18:44:00 UTC. Las filas de las 19:11 UTC son las primeras noticias, no el principio. No cambia la conclusión: el lunes sigue quedando fuera de cualquier horario.*
 - **Con los dos supuestos de horario:**
   - **Jornada intensiva (08:00-15:00):** dentro, el martes de **14:11 a 15:00** (fútbol, 49 min).
   - **Jornada partida (09:00-18:00, comida de 14:00 a 15:00):** dentro, el martes de **15:00 a 18:00** (fútbol) y el miércoles de **15:11 a 18:00** (rock, la búsqueda de la película, VLC y Sport): unas **6 horas** en total. El martes de 14:11 a 15:00 caería en la hora de comer.
@@ -1893,7 +1896,7 @@ $ python -I: busca «E:\social-query.7z» en UTF-16LE en las dos Jump Lists expo
 
 - **Por qué importa:** la rúbrica pide tamaño y hash de cada fichero de las fichas. *Extract File(s)* copia el contenido lógico del fichero, así que el hash de la copia es el del fichero en la imagen. El tamaño de `Todos` (721 317 B) coincide con el que da la `$MFT`, y eso confirma que la copia está completa.
 - **Lo que queda sin hash** porque no se exportó: `7z2201-x64.exe`, `pagefile.sys`, la sesión de Opera, el historial de Opera, `places.sqlite`, `formhistory.sqlite`, el historial de Edge, `SRUDB.dat` y los cinco zips. Se sacan en la pasada de Autopsy › File Metadata, después de las baterías.
-- **Límite de reproducibilidad:** el lector de la caché de Chromium del 07/12 (nota de las 15:30) se ejecutó con Python directamente y **no se guardó como script**, así que no tiene SHA-256. Hay que guardarlo como `scripts\leer_cache_chromium.py` o declararlo así en el anexo.
+- **Límite de reproducibilidad:** el lector de la caché de Chromium del 07/12 (nota de las 15:30) se ejecutó con Python directamente y **no se guardó como script**, así que no tiene SHA-256. Hay que guardarlo como `scripts\leer_cache_chromium.py` o declararlo así en el anexo. *[Superado el 07/12 a las 19:01: el lector se reescribió como script y reproduce el resultado; ver la nota de esa hora.]*
 - **Siguiente:** la pasada de Autopsy con la lista de las faltas del anexo.
 
 ### 2026-12-07 18:16 CET · P4 y P8 · Revisión de las notas: contradicciones entre entradas y la coincidencia en `$MFT`
@@ -1934,6 +1937,262 @@ $ python -I (busca «social-query.7z» en ASCII y UTF-16LE en export\ntfs\$MFT y
 - **Se deja como está (decisión):** Ubuntu (WSL), PulseAudio y VcXsrv aparecen en 8 capturas. Son herramientas de desarrollo instaladas en el portátil de trabajo de un desarrollador, no vida privada. Las capturas de diálogos de Autopsy (asistentes, *Save*, *Options*) no muestran el nombre del caso en la barra de título; son capturas del método, no de los hallazgos.
 - **Siguiente:** PR con estas notas y las capturas marcadas.
 
+### 2026-12-07 19:01 CET · P8 (H20) · El lector de la caché de Opera, guardado como script y reproducido
+
+- **Pregunta:** P8, hallazgo H20 (reproducibilidad).
+- **Problema:** el lector de la caché que se usó a las 15:30 se lanzó con Python directamente y no se guardó, así que el resultado de H20 no se podía repetir con una herramienta identificada.
+- **Qué hice:** reescribí el lector como `E:\Casos\traidor\scripts\leer_cache_chromium.py`, siguiendo el formato *blockfile* de Chromium (`net/disk_cache/blockfile/disk_format.h`). Lo ejecuté sobre la **copia exportada** de `Cache_Data`, no sobre la imagen, mientras corrían las baterías de Canario.
+
+```
+$ cd E:\Casos\traidor
+$ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Export\opera\Cache_Data --buscar 1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0 --volcar salidas\opera-cache-drive --vista 300 > salidas\opera-cache-drive\salida-leer-cache.txt
+```
+
+- **Versión 1.0 (19:00:43):** falló con `KeyError: 7`. Al recorrer todos los bloques de `data_1` también lee bloques libres o con restos, cuyas direcciones no son válidas. **Versión 1.1:** una dirección de tipo desconocido o un fichero que falta se informan y se sigue. Es la versión que se conserva.
+- **Entrada** (SHA-256 de `data_1` = `6238e09d…c517`, el mismo de `export\opera-Cache_Data-SHA256SUMS.txt`):
+  - `data_1`, bloque 32466 (desplazamiento 8 319 488). Es la única entrada con el id en la clave.
+  - Clave: `1/0/_dk_https://google.com https://google.com https://blobcomments-pa.clients6.google.com/v1/metadata?docId=1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0&…`
+  - Creación: **2023-02-22 14:00:45.237347 UTC** (valor bruto 13321548045237347) · Estado NORMAL.
+  - Stream 0 (cabeceras): 10 220 B en `data_3` · Stream 1 (cuerpo): 1 394 B en `data_2`.
+  - Cabeceras: `HTTP/1.1 200`, `content-type:application/json`, `content-encoding:gzip`, `date:Wed, 22 Feb 2023 14:00:45 GMT`.
+  - Cuerpo descomprimido: 3 734 B. Identifica al usuario «proba1 seguridade», `proba1.seguridade@gmail.com`, id de Google 1139925180…(enmascarado).
+- **Comprobación:** coincide en todo con lo anotado a las 15:30 (tabla de hallazgos de la P8, fila «Caché de Opera»).
+- **Dato nuevo:** la cabecera `date` la pone el **servidor de Google**, no el reloj del equipo de Richard, y marca el mismo segundo (14:00:45 UTC) que la hora de creación de la entrada. Dos relojes independientes coinciden.
+- **Ficheros (SHA-256):**
+
+| Fichero | SHA-256 |
+|---|---|
+| `scripts\leer_cache_chromium.py` (v1.1) | `b636a0c8c400bc2f5269448ae37f3d1a9b7ab1ec8de7fe3fd58dbc06478ebcbc` |
+| `salidas\opera-cache-drive\salida-leer-cache.txt` | `60bc5c0bc33701e58ca4d5935d4fac7de89d6b7a83853f2856d81654b053e01d` |
+| `salidas\opera-cache-drive\entrada-32466-cuerpo.bin` (cuerpo descomprimido) | `579f2c338ce9aa383c9db4adf168c6827ce117cf12f0c5b4d03bcb6065e0655a` |
+
+- **Límite (declarado):** el script es una **reescritura** del 07/12 a las 19:00, no el código exacto de las 15:30, que no se conservó. Lo que se puede afirmar es que una herramienta identificada y con hash reproduce el mismo resultado sobre la misma copia con hash.
+- **Además:** `cajas.py` (recuadros de las capturas) se copió del directorio temporal a `scripts\` a las 18:59. Tiene el mismo SHA-256 que el original, `177ff445…a03a`.
+- **Siguiente:** cerrar el `[FALTA]` de la ficha H20 en el anexo.
+
+### 2026-12-07 21:23 CET · P8 (H21) · Las claves ComDlg32, también en Autopsy
+
+- **Por qué:** Autopsy terminó los módulos pendientes. H21 solo tenía capturas de RECmd en consola, sin el caso visible, y el enunciado no da por buena una prueba sin captura comprobable.
+- **Acción:** `Data Sources › … › vol_vol3 › Users › Richard › NTUSER.DAT`, pestaña **Application**, `ROOT › Software › Microsoft › Windows › CurrentVersion › Explorer › ComDlg32`.
+- **Resultado:**
+  - `OpenSavePidlMRU\7z`, valor `0` (REG_BIN): en la columna ASCII se leen `/E:\` (fila 0x0), `social-query.7z` (filas 0x60-0x70) y, de nuevo, `s.o.c.i.a.l.-.q.u.e.r.y...7.z` en UTF-16 (filas 0xa0-0xb0). Es el único valor de la clave, aparte de `MRUListEx`. Captura: `p8-20`.
+  - `LastVisitedPidlMRU`, valor `2`: `o.p.e.r.a...e.x.e` y `/E:\` (filas 0x0-0x20). Captura: `p8-21`.
+- **Comprobación:** coincide con RECmd (nota de H21; `p8-11` y `p8-12b`).
+- **Límite:** el visor de registro de Autopsy **no muestra la última escritura** de la clave (00:28:05 y 17:05:58 UTC) **ni el orden** de `MRUListEx`. Esos dos datos siguen dependiendo de RECmd, así que las capturas de consola se mantienen.
+- **Desviación (corregida):** al marcar `p8-20`, el recuadro de `E:\` quedó primero sobre `U...` y no sobre `/E:\`. En `p8-21`, dos recuadros se pisaban. Las dos se volvieron a marcar desde el original.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p8-20-autopsy-opensavepidlmru-7z | `2200e7c8c959c7891caae99c29237dc7aca0022455bd8217ff57e8195ceb1967` | `22041a6391a2853bac69154f2ddfc7a8e474ccf3737f77877c6d857665a1445a` |
+| p8-21-autopsy-lastvisitedpidlmru-opera | `7b841f8df4e8632303831d3cdff9ee917285af622ba9f909c964507ac74ec078` | `ab706775b118158389bd9fd778590620e63c62be5ad4f18bb063707b64fc7356` |
+
+- **Siguiente:** las capturas de la segunda fuente de H21: las filas del historial de Opera de 00:24 a 00:25 UTC y la fila de SRUM de las 00:47.
+
+### 2026-12-07 21:27 CET · P8 (H21) · El resto de LastVisitedPidlMRU y el historial de Drive, en Autopsy
+
+- **Acción:** mismo visor que en la entrada anterior: los valores `MRUListEx`, `0`, `1` y `3` de `LastVisitedPidlMRU`. Además, `Data Artifacts › Web History`, ordenado por Date Accessed, en el 22/02 a las 00:24.
+- **Resultado:**
+  - `MRUListEx` = `03 00 00 00 02 00 00 00 01 00 00 00 00 00 00 00 FF FF FF FF`, es decir, el orden de uso **3, 2, 1, 0** (`FF FF FF FF` es el final). Es el mismo orden que dio RECmd: OpenWith, opera, thunderbird, eclipse. **Corrijo la entrada anterior:** el orden **sí** se ve en Autopsy. Lo que solo da RECmd es la última escritura.
+  - Valor 0: `eclipse.exe` → `PROYEC~1` › `REVERB~1` (`Proyectos\reverb-master`).
+  - Valor 1: `thunderbird.exe` → `E:\` › `social-query-2.0` › `social-query-2.0`… (la ruta sigue por debajo de lo que se ve en pantalla; completa en RECmd: `…\social-query-view`).
+  - Valor 3: `OpenWith.exe` → `C:\` › `PROGRA~1` › `7-Zip`.
+  - Web History (Opera, UTC): «google drive - Buscar con Google» a las 00:24:08 (2 filas), «Google Drive: inicio de sesión» de 00:24:24 a 00:24:46 (4 filas), «Google Drive» de 00:24:59 a 00:25:00 (9 filas). Justo encima, a las 00:30:01 y 00:30:12, aparecen las búsquedas «bitcoin wallet» y «bitcoin wallet btc direct» (P8; se dejan visibles).
+- **Observación (sin interpretar todavía):** Thunderbird recordaba como última carpeta una de `E:\social-query-2.0`. Encaja con el envío de los `pom.xml` desde la memoria a las 00:06:44 (H18), pero esta clave no dice qué fichero se eligió ni cuándo.
+- **Privacidad:** en `p8-26` se taparon en gris las filas anteriores a las 00:24:08 (YouTube, Thunderbird, Sport y publicidad), por ser ajenas a H21.
+- **Desviación (corregida):** en `p8-23` y `p8-24`, los recuadros cortaban `.exe` o se pisaban. Se volvieron a marcar desde el original.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p8-22-autopsy-lastvisitedpidlmru-mrulistex | `2c6f37b1a4b4842fb5e54f1ca843981f78df8091dcab23e5ecd00b81d27fc7d2` | `9d7552aa5e94be85c726db46e615ee6ecd7eb1d9646f6d19f418d0dce1ec9687` |
+| p8-23-autopsy-lastvisitedpidlmru-eclipse | `822b2f1b1c48da523cc32cfc0d16774746aecff9ad80178320ba5aec1893b0a2` | `4ffd8832c0216d3527c2826309675b19a5eabfe72e00b76b797bcb91191ece25` |
+| p8-24-autopsy-lastvisitedpidlmru-thunderbird | `88ff7ad2f71c8c5c47291d720bf0d3f59f42830a34691d1c94fb1e1ef30708df` | `75889fcfa106c5898e79422b7fcfe23bfcb02677f640b23b8b5590105404f38a` |
+| p8-25-autopsy-lastvisitedpidlmru-openwith | `054c91b99f5068fa55b1555bf15257ebeb69fb150550d0d9d934a7ae460d466f` | `c99ebe653a6ff777cf25a8868dc26a30f507d0aa50d30e6b19372a9078819865` |
+| p8-26-autopsy-web-history-drive-0024 | `66c0e3f48a9d3e4882cefaf0b9eaf8e567e6134ea49b3824c6f91b08548bee88` | `d257b9e3cb437cc94316808a199599b489dbca7eed228a04342a495c4850ced0` |
+
+- **Siguiente:** la fila de SRUM de Opera de las 00:47 UTC (H21) y las de H12 y H13.
+
+### 2026-12-07 21:38 CET · P5 y P8 (H12, H13, H21) · SRUM de Opera, en Autopsy
+
+- **Acción:** `Data Artifacts › Run Programs`, ordenado por Program Name. Las filas de SRUM llevan la ruta en minúsculas (`\users\richard\appdata\local\programs\opera\opera.exe`), no `OPERA.EXE`, que es el Prefetch. Se estrecharon columnas hasta que se vieran Bytes Sent y Bytes Received.
+- **Resultado (Network Usage, UTC, final del intervalo):** coincide fila a fila con `Export\run-programs.csv` (06/12):
+  - martes 21/02: 14:10 → 318 936 623 B recibidos · 15:12 → 399 473 090 · 16:12 → 399 836 394 · 17:14 → 427 416 103 · 18:14 → 284 189 375;
+  - miércoles 22/02: 00:47 → **55 542 271 B enviados** y 158 882 959 recibidos;
+  - miércoles 22/02: 14:55 → 85 445 673 · 15:55 → 240 544 415 · 16:57 → 194 919 672 · 17:57 → 56 293 056.
+- **Corrección de redondeo** (las cifras se quedan a la vista en la tabla de la P5): el intervalo de las 15:12 del martes son **399** MB, no 400, y el de las 15:55 del miércoles son **241** MB, no 240 (MB decimales, redondeados a la unidad). No cambia ninguna conclusión. Corregido en el anexo.
+- **Ruta de `SRUDB.dat`:** `C:\Windows\System32\sru\SRUDB.dat`, entrada 98756 de la `$MFT`, 5 111 808 B (`salidas\mftecmd\mft.csv`).
+- **Privacidad:** se taparon en gris las filas de otros programas (`p5-09`) y las de `opera_autoupdate` (`p5-10`).
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p5-09-autopsy-srum-opera-martes-y-0047 | `a2f0764509ab38c354fc7ed3ab7672d0e34afb3d3c61172c43b691e0ebeb6d69` | `be6dce012ada1f0872a5957b0ac84174bcc6722fd6391c3659a91a86cecc0da9` |
+| p5-10-autopsy-srum-opera-miercoles | `19132fb367cdca7ca52057372214758f12bf54879c311575d3dbfe8472247cf4` | `f30ad80b0413059b846313e8729299a7dccdf277ee01aa43fb4d824b25a40172` |
+
+- **Siguiente:** las fechas MACB y los tamaños que faltan en el anexo, desde `mft.csv`, sin Autopsy; después, la exportación de los ficheros que no tienen hash.
+
+### 2026-12-07 21:43 CET · Anexo · MACB, tamaños y hashes que faltaban, sin pasar por File Metadata
+
+- **Por qué:** al anexo le faltaban las MACB, el tamaño y el hash de unos 25 ficheros. Sacarlos uno a uno de Autopsy › File Metadata eran unos 25 pasos de clic, y para los hashes había que exportar los ficheros.
+- **MACB y tamaños:** se toman de la salida de MFTECmd que ya teníamos (`salidas\mftecmd\mft.csv`), del `$SI` (0x10), filtrando por nombre y ruta. Resultado en `salidas\extraer-mft\macb.txt`.
+- **Hashes: script nuevo** `scripts\extraer_mft.py`. Lee, en solo lectura, la copia de trabajo (partición NTFS en el LBA 104448 = `C:`, vol3 de Autopsy). Con el número de entrada de la `$MFT` lee el registro (con fixups), sigue los runs del `$DATA` y calcula el MD5 y el SHA-256.
+  ```
+  $ python -I -P scripts\extraer_mft.py trabajo\traidor-trabajo-eduardo.img 104448 <entradas…> > salidas\extraer-mft\hashes.txt
+  ```
+- **Desviación (encontrada y corregida antes de usar ningún resultado):** la v1.0 dio para `data_1` el SHA-256 `97ee5252…` en lugar de `6238e09d…`, que es el de la copia exportada. Comparé las dos copias bloque a bloque: solo diferían los últimos 32 KiB, que Autopsy da en ceros y el script leía del disco. Es el **tamaño inicializado** de NTFS (*valid data length*): lo que queda entre el tamaño inicializado y el real se lee como ceros. La v1.1 lo aplica. Los hashes de la v1.0 de `SRUDB.dat`, del `History` de Opera, del de Edge y de `places.sqlite` eran erróneos por esto, y **no se usan**.
+- **Validación de la v1.1 contra 7 hashes conocidos:** coinciden `data_1` (`6238e09d…`, el caso del tamaño inicializado), `$MFT` (`b1bfdc52…`, 425 MB y fragmentada), `social-query-2.0.lnk` (`92dbfa86…`), `VLC-3.0.18-WIN64.EXE-5EF154D8.pf` (`a0e7a8a0…`) y los mbox `INBOX`, `Todos` y `Enviados` (los tres de `export\imap-SHA256SUMS.txt`).
+- **Comprobaciones de paso:**
+  - **Perfil de Firefox:** hay dos `places.sqlite`, el de Windows (`mt13hmmn.default-release`, entrada 119984) y otro dentro de Ubuntu/WSL (104921). Consulta a `moz_places` sobre las dos copias, abiertas como inmutables: hqq.to solo está en el de Windows (1 de 53 URL; 0 de 17 en el otro).
+  - **Clave BAM:** `ControlSet001\Services\bam\State\UserSettings\S-1-5-21-1553725313-1940681398-2383738127-1001`, con última escritura 2023-02-22 21:56:40 UTC (RECmd 2.0.0.0, `--kn` sobre `export\registro\SYSTEM`). Contiene `vlc-3.0.18-win64.exe` y `VideoLAN\VLC\vlc.exe`.
+- **Dato nuevo (sin interpretar):** `pom.lnk` y `social-query-view.lnk` (creados a las 00:05:50 y 00:06:37) tienen M, A y C a las **17:06:40 UTC**, en plena actividad de 7-Zip (17:04-17:06), cuando la Kingston ya no estaba conectada. Lo anoto en H09. [Hipótesis por comprobar: Windows actualizó esos accesos directos al intentar resolver sus destinos; no lo he verificado.]
+- **Resultado:** el anexo pasa de 40 marcas `[FALTA` a 10 (recuento con `grep -o`). Los que quedan son capturas, decisiones del grupo o la P2.
+
+| Fichero | SHA-256 |
+|---|---|
+| `scripts\extraer_mft.py` (v1.1) | `7e30317ec3bbf362d43a5b1f9ba93080022ce54fd28c476e490f5fd974e59c9e` |
+| `salidas\extraer-mft\hashes.txt` | `7c59e9790b9fee67eb7895ac136552b3b159d0726715f23523f9293a5dc769a9` |
+| `salidas\extraer-mft\macb.txt` | `0260e0fb76d997ee61903b8433c928eefc0b6803295e0527cf44e93fde9b13e6` |
+
+### 2026-12-07 21:50 CET · P8 (H20) · Capturas de la caché marcadas, y dos confirmaciones del script
+
+- **Qué:** `p8-14`, `p8-15` y `p8-16` se citaban en el anexo, pero nunca se habían marcado ni copiado a `capturas-marcadas`. Se marcan desde los originales de la custodia. Los SHA-256 de los originales coinciden con los de la tabla de las 15:30 (`13988b5e…`, `02d51371…`, `3eea6bd3…`).
+- **Confirmación 1:** en `p8-15`, Autopsy da para `data_1` el MD5 `4a6965bd048e6e97d65d6e77f4567a94`, el mismo que calcula `extraer_mft.py` v1.1. Es una tercera herramienta, independiente.
+- **Confirmación 2:** en `p8-16`, `istat` da `size: 10231808 init_size: 10199040`. La diferencia son **32 768 B**, exactamente los 32 KiB finales que hacían fallar la v1.0. El diagnóstico de la nota de las 21:43 queda confirmado por Sleuth Kit.
+- **Marcado:** en `p8-15`, la etiqueta de la ruta tapaba el tipo y el MIME. Se volvió a marcar con la etiqueta a la derecha.
+
+| Captura | SHA-256 de la marcada |
+|---|---|
+| p8-14-autopsy-keyword-id-drive | `0a406c61fe0f373080f0945e194ffc0033ef0f2f6b4703633d11bc8d5a70ae1a` |
+| p8-15-autopsy-data1-metadata | `a78aea77db964aedc2b1c2c2cc18ebbe2c24a3998f0dec23e6590b73029df8f9` |
+| p8-16-autopsy-data1-istat | `09d59bac280f242269820d08aba2a887b986698b4e487cef376e35be32f1c07f` |
+
+### 2026-12-07 21:49 CET · Custodia (H01) · Data Source Integrity con el caso visible
+
+- **Por qué:** en el anexo (H01), la única captura de Autopsy de la verificación de integridad (`autopsy-28`) era la ventana de detalle, sin el nombre del caso. `autopsy-24` sí muestra el caso, pero el hash sale cortado.
+- **Acción:** `Analysis Results › Verification Failure (1)` › fila `traidor-trabajo-eduardo.img` › pestaña **Analysis Results** del panel de detalle. Captura a las 21:49:17 CET (`Screenshots\2026-12-07 21_49_17.png`), copiada como `capturas-originales\autopsy-40-integrity-caso-visible.png` (desde otra sesión de trabajo) y anotada en `LEEME-hashes.txt`.
+- **Resultado:** se ven los tres pares calculado/guardado: MD5 `dfdfba22…74288`, SHA-1 `f476a810…7f7d3c`, SHA-256 `66d6ee7a…20d9b`. Cada calculado, en minúsculas, es igual a su guardado, en mayúsculas. Coincide con la nota del 05/12: la causa del «failed» es la comparación con `equals` del módulo.
+- **Custodia (corregido a las 21:55):** comprobando `LEEME-hashes.txt` vi que **los nueve originales de hoy** (`p8-20` a `p8-26`, `p5-09` y `p5-10`) no estaban en ese registro, aunque sus hashes sí están en estas notas. Los añadí, calculados de nuevo sobre los ficheros. Los nueve coinciden con los de las tablas de las 21:23, 21:27 y 21:38.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| autopsy-40-integrity-caso-visible | `daa5509c86c369d2b6f952d93ca039b89cb32d1a6617d06eebd9e69dbea3b0aa` | `0f175bb81ac5fc5fd0e18f3374580280eb69cdf9f2adf1084a8a4a6c5661a3df` |
+
+### 2026-12-07 22:06 CET · P7 (H17) · El valor Run completo, en Autopsy
+
+> *Corrección del 07/12 a las 22:17 CET: el título decía «H16»; la ficha de la clave Run es la H17. H16 es la de los correos de la P6.*
+
+- **Por qué:** en `p7-02` el valor `Run\Opera Stable` sale cortado («…\Programs\Opera…»), y el dato completo solo estaba en RECmd.
+- **Intento 1 (sin resultado):** visor de registro, `NTUSER.DAT › Application › …\CurrentVersion\Run`, estrechando Name y ensanchando Value. Sigue cortando en `Opera...` aunque la columna tiene sitio: **el visor recorta los valores largos**, no es cuestión de ancho. Esas dos capturas (22:04:08 y 22:04:47) no se guardan como prueba: no aportan nada sobre `p7-02`.
+- **Intento 2:** Keyword Search «launcher.exe» (Exact Match): 137 resultados. En `NTUSER.DAT` de Richard › Text (página 6 de 11) se lee `C:\Users\Richard\AppData\Local\Programs\Opera\launcher.exe` sin comillas ni parámetros, seguido de `Opera Stable`. Es el mismo dato que da RECmd (`Data: C:\Users\Richard\AppData\Local\Programs\Opera\launcher.exe`, `salidas\recmd\ntuser-run.txt`).
+- **Límite:** la vista Text son cadenas sueltas del fichero de registro. Que esa cadena sea el dato de `Run\Opera Stable` lo dice RECmd; la captura prueba que la cadena entera está en el `NTUSER.DAT` de Richard.
+- **Diferencia sin resolver:** RECmd da `launcher.exe`; el texto resaltado de Autopsy, `Launcher.exe`. No sé si es el texto original o el resaltado. No cambia nada, porque las rutas de Windows no distinguen mayúsculas.
+- **Desviaciones (corregidas):**
+  - La guardé primero como `p7-03-…`, pero ya existía una `p7-03-ntuser-exportado.png`. No se pisó nada, porque el nombre completo era distinto. La renombré a `p7-06` en las tres copias y en `LEEME-hashes.txt`.
+  - El primer pie decía «launcher.exe» como si se leyera así en la captura. Se rehízo.
+- **Otras capturas recibidas:** `22_06_19` y `22_06_31` (la misma vista, otras coincidencias) no se guardan. `21_36_34` es el original de `p5-10`, que ya está en la custodia.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p7-06-autopsy-ntuser-text-launcher | `12d9a371497780b09b9cd25c8285b91b2a4cb0c7c76ccea5f9076df9fd088d0a` | `b66ef8a164b7e1e9515b76ebd184bc0cbb690f95c3c7e98720ed881506ca729b` |
+
+### 2026-12-07 22:10 CET · P3 (H04) · La clave ComputerName, en Autopsy
+
+- **Acción:** `vol_vol3 › Windows › System32 › config › SYSTEM`, pestaña Application, `…\Control\ComputerName\ComputerName`.
+- **Resultado:** valores `(Default)` = `mnmsrvc` y **`ComputerName` = `LADRONERA`**. La clave se modificó por última vez el **2023-02-22 a las 13:53:33 UTC**, que encaja con el cambio de nombre de las 13:53 (H04). El control set (`ControlSet001`) queda fuera de la vista en la captura; lo da RECmd (`salidas\recmd\computername.txt`, `Key path: ControlSet001\Control\ComputerName\ComputerName`).
+- **Marcado:** el primer pie daba `ControlSet001` como si se viera; se rehízo diciendo de dónde sale.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p3-04-autopsy-system-computername | `98cbab37d128d857144238f07980c33b4e2bda3e1bdf388d6ec7cbf4483123c3` | `852fc3a9efb97dba10c8c216b901fe1329ad1885caf02184def2e86533ceca7f` |
+
+### 2026-12-07 22:15 CET · P6 (H15) · La URL completa de eDreams, en Autopsy
+
+- **Por qué:** en `p6-07` la URL de eDreams sale cortada, así que los aeropuertos y las fechas no se veían en ninguna captura.
+- **Acción:** `Data Artifacts › Web History`, ordenado por Date Accessed. La fila está en la posición 235 de 496, según `Export\web-history.csv`. Se selecciona y se abre la pestaña Data Artifacts del panel de detalle, que había quedado aplastado y hubo que arrastrar hacia arriba.
+- **Resultado:** visita del **22/02/2023 a las 00:33:43 UTC**, título «Ofertas de viajes, y vacaciones: reserva con la agencia online eDreams», URL `https://www.edreams.es/travel/#results/type=R;from=VGO;to=LPA;dep=2023-03-11;ret=2023-03-18;adults=1;children=0;infants=0;buyPath=HOTTEST_DEALS;internalSearch=true`. Es una búsqueda de ida y vuelta de Vigo a Las Palmas, del 11 al 18/03, para 1 adulto. En Source › File, Autopsy da `…/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History`, la misma ruta que se tomó de la `$MFT` a las 21:43 para H12.
+- **Límite:** es una página de resultados de búsqueda; no prueba la compra (H15 ya lo dice).
+- **Privacidad:** las filas que asoman en la tabla son de Vueling y de eDreams, todas de la P6. No hay nada que tapar.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p6-12-autopsy-web-history-edreams-url | `ea9e2b393eead593dd90a920df9fdcf6387d5663ddad74c31af632522b72a042` | `d2ec0c4908533006ade8879a4169e251b2cabea07fcc6e4db0656a0ecb1bf2e6` |
+
+### 2026-12-07 22:17 CET · P4 (H07 y H09) · Eventos Kernel-PnP de la Kingston en consola, y límite de los LNK
+
+- **H07, Kernel-PnP:** Autopsy no muestra el contenido de `Microsoft-Windows-Kernel-PnP%4Configuration.evtx`. Igual que con los 1006 (`p4-37`), se saca una captura de consola de la salida de EvtxECmd que ya existía (`salidas\evtxecmd\kernel-pnp-configuration.csv`, SHA-256 `1037b5ea…dbd1`):
+  ```
+  PS> Import-Csv E:\Casos\traidor\salidas\evtxecmd\kernel-pnp-configuration.csv | Where-Object { $_.Payload -match '002618525C8EF0B0E87D2853' } | Select-Object EventRecordId, TimeCreated, EventId, PayloadData1, @{n='Dispositivo';e={[regex]::Match($_.Payload,'USB[^"]*002618525C8EF0B0E87D2853[^"]*').Value}} | Format-Table -AutoSize -Wrap
+  -> 6 filas, registros 120 a 125, 2023-02-20 20:09:49.93 a .98 UTC:
+     400 USB\VID_0951&PID_1666\002618525C8EF0B0E87D2853 · 410 USBSTOR · 400 y 410 del disco (USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0…) · 400 y 410 del volumen
+  ```
+  Coincide con la primera conexión de H06 y H07. Antes lo comprobé con Python sobre el mismo CSV. Ejecutar PowerShell desde la sesión de Claude se denegó (clasificador de permisos), así que el usuario lanzó el comando en su consola y salió a la primera.
+- **Marcado (desviación corregida):** primero puse recuadros con texto vacío y prefijo, que dejan marcas sueltas (nota del 06/12), y las etiquetas tapaban datos. Se rehízo con recuadros sin etiqueta; el pie explica lo marcado.
+- **H09, LNK y Jump Lists (decisión):** las fechas del destino (creación del `.7z`, 00:27:21) y su tamaño son FILETIME y enteros binarios dentro del `.lnk` y de la Jump List. No se ha encontrado ninguna vista de Autopsy que los decodifique: Recent Documents (`p4-06`) da la ruta y la etiqueta. Se declara en la ficha como límite. Hay dos herramientas (LECmd y JLECmd) sobre copias con hash, más la captura de consola `p4-38`.
+- **Anexo:** quedan 3 `[FALTA]`: la P2 (L70), Mohammed (L11) y el horario de la P5 (L214), estos dos del grupo.
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p4-41-terminal-kernel-pnp-kingston | `8eb41c05a2b6e06af4ecdf4a3a3bf33b0d301148475920b9b2ce4bfc956081d0` | `27e8d33d214986ce58ae94eb6c5d3d662d174764e38e3511195e41f43b982170` |
+
+### 2026-12-07 22:21 CET · P2 (opcional) · De qué ficheros es dueño el SID …-1032
+
+- **Pregunta:** queda la hipótesis pendiente de la nota de P2 (L798): «Autopsy crea una cuenta por cada SID propietario de ficheros; averiguar qué ficheros son; si fueran documentos de InnovaTech, importaría para P8».
+- **Método:** cada fichero NTFS guarda en su `$SI` un `SecurityId` (columna `SecurityId` de `mft.csv`). `$Secure:$SDS` (entrada 9) relaciona cada `SecurityId` con su descriptor de seguridad, que incluye el SID propietario.
+  - `extraer_mft.py` **v1.2** añade `--flujo NOMBRE` (leer un `$DATA` con nombre) y el seguimiento de `$ATTRIBUTE_LIST`. Hacía falta porque `$Secure` tiene la lista: la v1.1 lo rechazaba («no admitido») en vez de dar un resultado malo.
+  - **Revalidación de la v1.2:** `data_1`, `$MFT` y `VLC-3.0.18-…pf` siguen dando sus hashes conocidos. En `$SDS`, el SecurityId **1843** da `S-1-5-21-1553725313-1940681398-2383738127-1001`, el mismo que muestra `istat` para `data_1` (`p8-16`).
+  - Script nuevo `sds_propietarios.py`: recorre `$SDS` (2 200 SecurityId distintos) y filtra `mft.csv` por los que tienen ese propietario.
+  ```
+  $ python -I -P scripts\extraer_mft.py trabajo\traidor-trabajo-eduardo.img 104448 9 --flujo $SDS --volcar salidas\p2-sid-1032
+  -> 9 $Secure 1 943 644 B (flujo $SDS)
+  $ python -I -P scripts\sds_propietarios.py salidas\p2-sid-1032\9-$Secure salidas\mftecmd\mft.csv -1032 > salidas\p2-sid-1032\propietario-1032.txt
+  -> SecurityId 659 -> S-1-5-21-3933942852-973373972-2766786355-1032 · 2 ficheros
+  ```
+- **Resultado:** el SID …-1032 es propietario de **solo 2 ficheros**, los dos en `C:\Windows\System32\config\`: `BBI{53b39e98-18c4-11ea-a811-000d3aa4692b}.TMContainer00000000000000000001.regtrans-ms` (entrada 95721) y `…02.regtrans-ms` (46423). Son registros de transacciones del registro (hive BBI), de 524 288 B cada uno. `$SI` Created 2019-12-07 09:03:44 UTC.
+- **Comprobación en Autopsy (`p2-08` y `p2-09`):** `istat` de la entrada 95721 da `Security ID: 659 (S-1-5-21-3933942852-973373972-2766786355-1032)`, igual que mi lectura de `$SDS`. `$SI` Created es 2019-12-07 y **`$FILE_NAME` Created es 2023-02-20 18:26:41 UTC** (`istat` lo muestra en hora local, 19:26:41).
+- **Lectura:**
+  - **Hecho:** los únicos ficheros de ese SID son dos ficheros de sistema del registro de Windows. Su `$SI` lleva la fecha 2019-12-07 09:03:44, el mismo segundo que la creación de `SYSTEM` y `SOFTWARE` (H05 y H06). Su `$FILE_NAME` es del 20/02 a las 18:26:41, durante la instalación de Windows (18:23-18:30).
+  - **Inferencia:** son ficheros que vienen de la imagen de instalación de Windows: conservan la fecha y el propietario con que Microsoft los generó, y el `$FILE_NAME` marca cuándo llegaron a este disco. El …-1032 sería entonces una cuenta del equipo en que se generó esa imagen. **No son documentos de InnovaTech ni de otro usuario: no afecta a la P8.**
+  - **Límite:** a quién pertenece exactamente ese SID no consta en la imagen.
+- **Desviación (corregida):** guardé las capturas como `p2-07` y `p2-08`, pero `p2-07-os-account-rid-1000.png` ya existía. No se pisó nada, porque el nombre completo era distinto. Las renumeré a `p2-08` y `p2-09` en las tres copias y en `LEEME-hashes.txt`, y rehíce el pie de `p2-08`, que citaba la otra.
+
+| Fichero | SHA-256 |
+|---|---|
+| `scripts\extraer_mft.py` (v1.2) | `276703af45ecb1f4f3700e90357c048a552517a232f7bb29edebdcf16badf0ae` |
+| `scripts\sds_propietarios.py` (v1.0) | `b41d35681e0dc94624b54190d699b91c2e0703501f84b42bc58ca4c3d43d5b0f` |
+| `salidas\p2-sid-1032\9-$Secure` (flujo `$SDS`) | `7d090581947d18cacecc5feac58abdc28007971ac50631ae67f30781694b4f18` |
+| `salidas\p2-sid-1032\propietario-1032.txt` | `ec40bc2aa8e3f71ff8ddaa407ac6bdb298728dfa3ec1e9c5499b2393e130adcd` |
+
+| Captura | SHA-256 del original | SHA-256 de la marcada |
+|---|---|---|
+| p2-08-autopsy-sid-1032-regtrans-metadata | `69cd8b4a984c72a7f6703d3fd021c598cc8c2aa1f3f0d719356037b981f1d1a0` | `2dece3090dad29b50ef3728033a707535092b3c214bf1bbae196eed41baa91fe` |
+| p2-09-autopsy-sid-1032-regtrans-istat | `7726c1e3ac17892415a81722fa116a4631b4c05e76e9684d572a85a8fd1e7a75` | `e9c6ee3c78f371958e780eae0a3d09cfa651587168afe0e1610a2e433eeb7250` |
+
+- **Siguiente:** redactar las fichas H02 (Richard, única persona) y H03 (cuentas que no son personas, incluido el …-1032) en el anexo. Con esto, Autopsy ya no hace falta.
+- **Corrección (07/12, 22:29 CET):** en la lectura decía «(H05 y H06)». `SYSTEM` es H04 y `SOFTWARE` es H05; H06 es la memoria USB.
+
+### 2026-12-07 22:29 CET · P2 · Fichas H02 y H03, hash de los .regtrans-ms y el 4625 contra Invitado
+
+- **Pregunta:** P2 (cerrar las fichas del anexo).
+- **Hash de los dos ficheros del SID …-1032**, para la fila «Hash» de H03 (sin Autopsy, solo lectura sobre la copia de trabajo):
+  ```
+  $ python -I -P scripts\extraer_mft.py trabajo\traidor-trabajo-eduardo.img 104448 95721 46423   (22:28:05)
+  -> 95721 …01.regtrans-ms 524288 B  MD5 edcc79dd2e26ae651571e646b30d2854  SHA-256 c5cd9b88cec1df07c764734858e2b4fa74324624a724e51a1ac9bb8259be0b12
+  -> 46423 …02.regtrans-ms 524288 B  MD5 59071590099d21dd439896592338bf95  SHA-256 07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541
+  -> Salida: salidas\p2-sid-1032\hashes-regtrans.txt (SHA-256 04008efe8be95690f14ec5c109b784a66b17167a8ebfdcaa07f15003351d2c80)
+  ```
+- **MACB del `SAM` y de `Security.evtx`**, de `salidas\mftecmd\mft.csv` (`$SI`):
+  - `SAM` (entrada 97819): M 2023-02-22 21:58:05 · A 22:00:00 · C 2023-02-20 18:26:45 · B 2019-12-07 09:03:44 UTC.
+  - `Security.evtx` (entrada 34077): M, A y C 2023-02-22 21:59:59 · B 2023-02-20 18:27:39 UTC.
+  - `…01.regtrans-ms` (95721): `$SI` M 2019-12-07 09:03:44 · A 09:03:44 · C 2023-02-20 18:26:41 · B 2019-12-07 09:03:44 UTC.
+- **El 4625 contra `Invitado` (pendiente de la nota del 06/12 a las 19:10)**, leído en `salidas\evtxecmd\eventos-system-security.csv`:
+  ```
+  2023-02-22 13:53:00.177 UTC · 4625 · tipo 3 · sujeto DESKTOP-DSPL6QV\Richard · destino DESKTOP-DSPL6QV\Invitado
+  -> proceso C:\Windows\explorer.exe · sin dirección remota («-») · motivo: «user logon to account disabled by administrator»
+  ```
+  - **Hecho:** el intento sale de la propia sesión de Richard, del Explorador de Windows, y falla porque `Invitado` está deshabilitada.
+  - **Inferencia:** no es un acceso desde otro equipo. Lo habitual es que Windows pruebe la cuenta de invitado al abrir un recurso de red, pero el motivo exacto no consta. No tiene relación con la P8.
+  - Los otros tres 4625 son todos contra Richard, con contraseña incorrecta y tipo 2. El de las 18:41:02 lo lanza `msedge.exe`; los de las 18:38:35 y 22:54:47 los lanza `svchost.exe`.
+- **Anexo:** escritas las fichas H02 y H03 en lugar del [FALTA] de la P2, actualizados el índice y el estado. `anexo-hallazgos-v2.md` SHA-256 `791e33aca7b151e22192c5c36501ad668b22a8267f45921f7c0c0be94a9e2d39`. Sin capturas nuevas.
+- **Siguiente:** subir todo al PR #3 en una tanda.
+
 ---
 
 ## 3 · Cierre de la custodia
@@ -1952,3 +2211,16 @@ $ python -I (busca «social-query.7z» en ASCII y UTF-16LE en export\ntfs\$MFT y
 - **Desviación de método:** el enunciado pide que cada copia se haga **a partir de la maestra**, y la de Sergio viene de su propia descarga del mismo enlace. Como los tres hashes coinciden, el contenido es idéntico bit a bit y **no hay riesgo para los datos**. El riesgo es de trazabilidad: el registro no puede mostrar una transferencia de la maestra a esa copia. Se habría evitado pasando la copia desde la maestra (en mano, por USB) en lugar de descargarla otra vez.
 - **Decisión (07/12, Eduardo como custodio):** se registra **tal como pasó**: «copia obtenida del enlace del cliente (el mismo origen que la maestra) y verificada contra los hashes de la maestra». Se declara como desviación en el informe. No se rehace la copia, porque no cambiaría ningún dato ni ningún resultado.
 - **Siguiente:** preguntar a Jesús y a Mohammed cómo hicieron sus copias, para registrarlas igual. Cerrar la custodia de la maestra y de mi copia (INF-14) y firmar el registro con las cuatro copias.
+
+### 2026-12-07 ~18:55 CET · Custodia · Pido a Jesús los datos de su copia
+
+*(Hora aproximada: el mensaje se mandó entre las 18:50 y las 19:00 y no se anotó en el momento. La hora exacta está en el chat del grupo.)*
+
+- **Qué hice:** por el chat del grupo le pedí a Jesús lo necesario para su línea del registro:
+  - Origen de su copia, fecha y hora, y ruta.
+  - Si la abrió con alguna herramienta antes de sacar los hashes.
+  - MD5, SHA-1 y SHA-256 con `Get-FileHash` y captura a pantalla completa.
+  - Al cierre, los hashes otra vez.
+- **En el mismo mensaje** pedí a Sergio que tape la dirección de Phy en el PR #2, y a los dos que revisen el PR #3.
+- **Mohammed:** la invitación al repositorio sigue pendiente (creada el 04/12 a las 11:45:07 UTC; `gh api …/invitations` a las 18:5x CET: `expired: false`). Decisión: escribir al profesor por Moodle el miércoles 09/12, antes de que caduque el 11/12. Antes de eso hay que capturar la invitación pendiente y los avisos.
+- **Siguiente:** registrar lo que mande Jesús, sin rellenar nada por él.
