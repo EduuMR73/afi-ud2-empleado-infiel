@@ -2212,9 +2212,10 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Decisión (07/12, Eduardo como custodio):** se registra **tal como pasó**: «copia obtenida del enlace del cliente (el mismo origen que la maestra) y verificada contra los hashes de la maestra». Se declara como desviación en el informe. No se rehace la copia, porque no cambiaría ningún dato ni ningún resultado.
 - **Siguiente:** preguntar a Jesús y a Mohammed cómo hicieron sus copias, para registrarlas igual. Cerrar la custodia de la maestra y de mi copia (INF-14) y firmar el registro con las cuatro copias.
 
-### 2026-12-07 ~18:55 CET · Custodia · Pido a Jesús los datos de su copia
+### 2026-12-07 18:59 CET · Custodia · Pido a Jesús los datos de su copia
 
 *(Hora aproximada: el mensaje se mandó entre las 18:50 y las 19:00 y no se anotó en el momento. La hora exacta está en el chat del grupo.)*
+*Corrección del 07/12 a las 22:54 CET: el título decía «~18:55». La hora real, según el chat del grupo (mensaje de EduuMR), es **18:59**. Está dentro de la franja anotada.*
 
 - **Qué hice:** por el chat del grupo le pedí a Jesús lo necesario para su línea del registro:
   - Origen de su copia, fecha y hora, y ruta.
@@ -2224,3 +2225,37 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **En el mismo mensaje** pedí a Sergio que tape la dirección de Phy en el PR #2, y a los dos que revisen el PR #3.
 - **Mohammed:** la invitación al repositorio sigue pendiente (creada el 04/12 a las 11:45:07 UTC; `gh api …/invitations` a las 18:5x CET: `expired: false`). Decisión: escribir al profesor por Moodle el miércoles 09/12, antes de que caduque el 11/12. Antes de eso hay que capturar la invitación pendiente y los avisos.
 - **Siguiente:** registrar lo que mande Jesús, sin rellenar nada por él.
+
+### 2026-12-08 15:33 CET · Custodia · Copia de Jesús: hashes correctos, línea cerrada
+
+*Corrección del 08/12, hacia las 15:50 CET: el título decía «captura insuficiente (pendiente)». Lo que faltaba ya estaba en su PR #4 (ver «Comprobado en el PR #4»).*
+
+- **Pregunta:** Custodia (registro: una línea por copia de trabajo).
+- **Datos que pasó Jesús** (chat del grupo, hoy, y sus notas en el PR #4, sección «Preparación»):
+  - Origen: **su propia descarga** de `traidor.img.zip` del enlace del cliente, con la cuenta educaand, el 03/12/2026 sobre las 18:37 CET. Zip de 18 742 971 982 B; lo descomprimió de 18:40 a 18:48 (`traidor.img`, 53 687 091 200 B).
+  - **Antes de sacar ningún hash** abrió esa imagen con Autopsy 4.23.1 en una máquina virtual, por carpeta compartida, del 04/12 a las 16:27 al 05/12 a las 07:13. Él mismo lo anota como error de procedimiento.
+  - Su maestra: `E:\tago\ciber\AFI-P03\maestra\traidor.img`, en solo lectura. Hashes con `Get-FileHash` (PowerShell 5.1) el 05/12 de 07:40 a 07:47 CET.
+  - Copia de trabajo, asignada a él: `E:\tago\ciber\AFI-P03\copia\traidor-jesus.img`, hecha con `Copy-Item` el 05/12 de 07:47 a 07:55 y puesta en solo lectura. Hashes de 07:55 a 08:03.
+  - Segunda comprobación: Data Source Integrity de Autopsy sobre la copia, el 06/12 de 05:22:48 a 05:32:37 CET.
+  - Cierre: `Get-FileHash` el 06/12 de 07:58:53 a 09:10:33 CET.
+  - Captura de hoy: `Get-Date` + los tres `Get-FileHash` + `Get-Date` sobre su copia, de 15:08:22 a 15:24:05 CET.
+  - Valores que da en todas las comprobaciones: MD5 `DFDFBA2231E3FA409676B1B737474288` · SHA-1 `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` · SHA-256 `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B`.
+- **Comprobación:**
+  - Los tres hashes de su texto **coinciden** carácter a carácter con los de la maestra y con los de Sergio (nota del 07/12 de las 18:23). El tamaño del zip coincide con el mío.
+  - La captura que mandó (`C:\Users\ASUS\Downloads\5819201385369636848.jpg`) es de pantalla completa y **sí muestra el reloj de Windows**: 15:24 del 08/12/2026, que encaja con el `Get-Date` final (15:24:05). *Corrección:* en una primera versión de esta nota puse que no se veía el reloj. Lo había comprobado sobre `C:\Users\ASUS\Pictures\Screenshots\2026-12-08 15_31_14.png`, una captura mía recortada a la ventana de PowerShell, no sobre su imagen.
+  - Su imagen es un JPG de poca resolución, comprimido por la aplicación de mensajería. Los fragmentos legibles encajan con los valores correctos, pero **no se pueden leer los tres hashes carácter a carácter**.
+  - Duraciones de los tres hashes del mismo fichero de 50 GiB en E:: unos 7 min el 05/12, 71 min 40 s el 06/12 y 15 min 43 s hoy. Explicadas más abajo («Comprobado en el PR #4»).
+- **Desviaciones** (se registran tal como pasaron, igual que la de Sergio):
+  1. La copia no sale de mi maestra: viene de su propia descarga del mismo enlace.
+  2. Su maestra se abrió en Autopsy antes del primer hash. La integridad queda probada porque sus hashes coinciden con los de mi maestra, calculados antes y por separado, **no** porque Autopsy abra en solo lectura.
+  3. Las capturas de los hashes del 05/12 y del 06/12 no muestran el reloj. La de hoy sí, así que hoy hay prueba con fecha y hora visibles de que la copia sigue intacta.
+- **Pedido a Jesús** (por el chat del grupo):
+  1. La captura de hoy como archivo original (el PNG, enviado como documento y no como foto), para poder leer los hashes carácter a carácter.
+  2. Por qué el cierre del 06/12 tardó 71 min.
+  3. Opcional: el SHA-256 de su `traidor.img.zip`, para compararlo con el mío (`b0f2f1d4…`).
+- **Respuesta de Jesús** (Discord, 08/12, 15:35–15:36): la imagen que mandó **es la original**. A pantalla completa y con el reloj, los hashes no se leen bien. Ya lo avisaba en su mensaje. Los hashes legibles están en las capturas del PR #4, y la de hoy añade el reloj.
+- **Comprobado en el PR #4** (rama `notas-jesus`, `notas/jesus-pedreno.md` y `capturas/`): los tres pedidos **ya estaban resueltos ahí**. No hacía falta pedírselos.
+  1. `p0-hash-copia.png` (05/12, 08:03) y `p0-hash-cierre-copia.png` (06/12, 07:58:53–09:10:33) se leen bien. Los tres hashes coinciden **carácter a carácter** con los de mi maestra en las dos capturas.
+  2. Los 71 min del cierre tienen explicación en sus notas (entrada «06/12/2026 · Ingesta "atascada" al 100 %»). Los trabajos `Start-Job` de un intento anterior, el de las 07:19, seguían vivos aunque había cerrado la ventana, y había cuatro lecturas de 50 GB a la vez sobre el mismo disco. Los mató con `taskkill /F` a las 08:22:14. Por eso el MD5 tardó ≈40 min, y SHA-1 y SHA-256, ya solos, 15–17 min cada uno. Los 7 min del 05/12 son por calcular los tres en paralelo (`Start-Job`).
+  3. Zip: SHA-256 `B0F2F1D42FAF049C1587E493012E0CABE2546ABF58463977BF822BD9965593E9` (05/12, 07:20, captura `p0-hash-zip-sobremesa.png`), **igual al mío**.
+- **Línea del registro (cerrada):** copia de Jesús Pedreño, asignada a él, `E:\tago\ciber\AFI-P03\copia\traidor-jesus.img`. Obtenida de su propia descarga del enlace del cliente, con el zip igual al mío, y verificada contra los hashes de la maestra: al hacerla (05/12, 08:03), con Data Source Integrity (06/12, 05:32:37), al cerrarla (06/12, 09:10:33) y hoy (08/12, 15:24:05, con el reloj de Windows a la vista). Desviaciones 1–3 de arriba.
