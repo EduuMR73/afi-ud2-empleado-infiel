@@ -2259,3 +2259,43 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
   2. Los 71 min del cierre tienen explicación en sus notas (entrada «06/12/2026 · Ingesta "atascada" al 100 %»). Los trabajos `Start-Job` de un intento anterior, el de las 07:19, seguían vivos aunque había cerrado la ventana, y había cuatro lecturas de 50 GB a la vez sobre el mismo disco. Los mató con `taskkill /F` a las 08:22:14. Por eso el MD5 tardó ≈40 min, y SHA-1 y SHA-256, ya solos, 15–17 min cada uno. Los 7 min del 05/12 son por calcular los tres en paralelo (`Start-Job`).
   3. Zip: SHA-256 `B0F2F1D42FAF049C1587E493012E0CABE2546ABF58463977BF822BD9965593E9` (05/12, 07:20, captura `p0-hash-zip-sobremesa.png`), **igual al mío**.
 - **Línea del registro (cerrada):** copia de Jesús Pedreño, asignada a él, `E:\tago\ciber\AFI-P03\copia\traidor-jesus.img`. Obtenida de su propia descarga del enlace del cliente, con el zip igual al mío, y verificada contra los hashes de la maestra: al hacerla (05/12, 08:03), con Data Source Integrity (06/12, 05:32:37), al cerrarla (06/12, 09:10:33) y hoy (08/12, 15:24:05, con el reloj de Windows a la vista). Desviaciones 1–3 de arriba.
+
+### 2026-12-10 08:35 CET · Custodia · Pido a Mohammed los datos de su copia
+
+- **Antes:** el 10/12 por la mañana, `gh api …/collaborators` ya lista a `mohamedzy37` y `…/invitations` está vacío. Mohammed **aceptó la invitación** antes de que caducara (11/12). Ya no hace falta escribir al profesor por Moodle por este motivo.
+- **Qué hice:** por Discord, mencionándolo, le pedí lo necesario para su línea del registro, lo mismo que a Jesús el 07/12:
+  - Origen de su copia (su propia descarga u otro sitio), fecha y hora, y ruta.
+  - Con qué la hizo y si la puso en solo lectura.
+  - Si la abrió con alguna herramienta antes de sacar los hashes.
+  - MD5, SHA-1 y SHA-256 con `Get-FileHash` y captura a pantalla completa **con el reloj de Windows** y los hashes legibles.
+  - Al cierre, los hashes otra vez.
+  - Que suba sus notas y capturas en una rama propia con su PR, como Jesús en el #4.
+- **A propósito no le di los hashes de la maestra**, para que los calcule él y la comparación sea independiente.
+- **UTC:** el mensaje le dice que trabajamos en UTC, pero no le pide que lo confirme. El `[FALTA]` de la L11 del anexo sigue abierto hasta que responda.
+- **Prueba:** captura del mensaje enviado, `2026-12-10 08_49_51.png` (en `Pictures\Screenshots` de mi equipo, sin subir al repositorio).
+- **Siguiente:** registrar lo que mande Mohammed, sin rellenar nada por él. Si su copia viene de su propia descarga, se declara como desviación, igual que la de Sergio.
+
+### 2026-12-10 09:16 CET · Custodia · Copia de Mohammed: hashes correctos, línea pendiente de la captura
+
+- **Respuesta de Mohammed** (Discord, 10/12, 09:04 CET; él da todas las horas en UTC):
+  - **Origen:** su propia descarga del enlace del cliente, terminada el 27/11/2026 a las 11:38 UTC. `traidor.img.zip`, 18 742 971 982 B, SHA-256 `B0F2F1D42FAF049C1587E493012E0CABE2546ABF58463977BF822BD9965593E9`.
+  - **Copia del zip** del anfitrión a su máquina virtual forense con `Copy-Item`, por una carpeta compartida de VirtualBox en solo lectura. Comprobó que el SHA-256 del zip era el mismo en el anfitrión y en la máquina virtual.
+  - **Imagen:** descomprimida con 7-Zip 26.06 en `E:\caso\traidor\traidor.img` (53 687 091 200 B) el 27/11, «hacia las 13:10 UTC». **No la marcó como solo lectura.**
+  - **Hashes de la imagen:** SHA-256 el 04/12 «hacia las 17:55 UTC»; MD5 y SHA-1 el 09/12 «hacia las 12:55 UTC». Valores: MD5 `DFDFBA2231E3FA409676B1B737474288` · SHA-1 `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` · SHA-256 `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B`.
+  - **Autopsy:** el 04/12, antes de tener el enunciado, cargó la imagen en un caso de prueba que ya borró. El caso del proyecto, `AFI-MohammedGhayat-P03`, lo creó el 09/12 a las 18:28 UTC, después de calcular los tres hashes.
+  - Promete los tres hashes de cierre al terminar el análisis.
+- **Comprobación:** comparados carácter a carácter con los de la maestra (notas del 04/12), **los tres coinciden**. El zip (hash y tamaño) también es igual al mío y al de Jesús. El tamaño de la imagen coincide.
+- **Desviaciones** (se registran tal como las declara):
+  1. La copia no se hizo a partir de la maestra, sino de su propia descarga del mismo enlace (igual que Sergio y Jesús).
+  2. La imagen no se puso en solo lectura.
+  3. No hay hash de la imagen en el momento de descomprimirla (27/11). El primero es del 04/12 (SHA-256) y los otros dos son del 09/12. En la descompresión solo verificó el zip.
+  4. Abrió la imagen en un caso de prueba de Autopsy el 04/12, antes de tener los tres hashes. No se sabe si fue antes o después del SHA-256 de ese día.
+  - Como los tres hashes coinciden con la maestra, el contenido es idéntico bit a bit: **no hay riesgo para los datos**. Lo que se pierde es trazabilidad.
+- **Mi respuesta** (Discord, 10/12, 09:16 CET): le confirmé que los hashes coinciden y le pedí cuatro cosas:
+  1. La captura como archivo, no como foto (o por correo), con el reloj de Windows, la ruta y los tres hashes.
+  2. Si el SHA-256 del 04/12 fue antes o después del caso de prueba.
+  3. La zona horaria de su caso de Autopsy (Tools › Options › View).
+  4. Sus notas y capturas en una rama propia con su PR.
+- **Pruebas:** capturas de los dos mensajes, `2026-12-10 09_16_29.png` y `2026-12-10 09_16_52.png` (en `Pictures\Screenshots` de mi equipo, sin subir al repositorio).
+- **Nota:** cuando mandó sus hashes, los de la maestra ya estaban en el repositorio público (PR #3), así que el texto solo no prueba que los calculara él. La prueba que vale es la captura con el reloj.
+- **Siguiente:** con la captura, cerrar la línea. Con la zona del caso, cerrar el `[FALTA]` de la L11 del anexo. Al final, sus hashes de cierre.
