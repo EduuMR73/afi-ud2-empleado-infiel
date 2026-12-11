@@ -20,7 +20,7 @@ Recepción y custodia
 - [x] Comprobación de los tres hashes de Alan sobre la maestra, con captura (04/12)
 - [x] Diferencias con Alan detectadas y explicadas
 - [x] Copia de trabajo y sus tres hashes, con captura
-- [ ] Hashes de las copias de Jesús, Sergio y Mohammed en el registro
+- [x] Hashes de las copias de Jesús, Sergio y Mohammed en el registro (líneas cerradas el 08/12, el 07/12 y el 11/12; faltan los hashes de cierre de Mohammed)
 - [x] Fecha de adquisición de la imagen: no consta en el correo; se acota por los relojes (nota del 06/12 a las 18:20)
 
 Preparación del análisis
@@ -2299,3 +2299,25 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Pruebas:** capturas de los dos mensajes, `2026-12-10 09_16_29.png` y `2026-12-10 09_16_52.png` (en `Pictures\Screenshots` de mi equipo, sin subir al repositorio).
 - **Nota:** cuando mandó sus hashes, los de la maestra ya estaban en el repositorio público (PR #3), así que el texto solo no prueba que los calculara él. La prueba que vale es la captura con el reloj.
 - **Siguiente:** con la captura, cerrar la línea. Con la zona del caso, cerrar el `[FALTA]` de la L11 del anexo. Al final, sus hashes de cierre.
+
+### 2026-12-11 19:38 CET · Custodia · Copia de Mohammed: capturas con el reloj, línea cerrada
+
+- **Pregunta:** Custodia (registro: una línea por copia de trabajo).
+- **De dónde salen los datos:** Mohammed no mandó las capturas por Discord. Las subió a su rama `notas-moha` (commit `3b73fbdc90ac82e3c4c49e253959974384e01678`, autor Mohammed Ghayat Zayoun, 10/12/2026 14:01:41 CET), junto con `notas/mohammed-ghayat.md`. **Todavía no ha abierto el PR.** Lo comprobé hoy con `git fetch origin notas-moha` y `gh api …/compare/main...notas-moha`.
+- **Capturas, tal como están en su rama** (SHA-256 calculado hoy con `git show origin/notas-moha:capturas/<fichero> | sha256sum`):
+
+  | Captura | Blob de git | SHA-256 |
+  |---|---|---|
+  | `capturas/p1-copia-md5-sha1-moha.png` | `e018217869ef5fc3b4be0ac49ac3efd20d57070c` | `75b685bd5da8e1dc7c4ac9d6f0c363b8af02a9c053483f730778c1dfd9a309d7` |
+  | `capturas/p1-copia-sha256-moha.png` | `c19434ecda0dbfb51a5372c961a18f8722827ff3` | `595e0ce1160c080f16a4258f61b08b03b16ec86c9af3279a56596e476c3d12f3` |
+
+- **Comprobación de las capturas** (las abrí y las leí enteras):
+  - `p1-copia-md5-sha1-moha.png`: ventana de su máquina virtual con PowerShell 5.1. `Get-FileHash E:\caso\traidor\traidor.img -Algorithm MD5` y `-Algorithm SHA1`. Reloj de la barra de tareas: **1:55 PM, 12/9/2026** (formato mes/día: 09/12 a las 13:55 hora local, 12:55 UTC). MD5 `DFDFBA2231E3FA409676B1B737474288` y SHA-1 `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C`: **coinciden carácter a carácter** con la maestra.
+  - `p1-copia-sha256-moha.png`: `Get-FileHash E:\caso\traidor\traidor.img -Algorithm SHA256`. Reloj: **6:57 PM, 12/4/2026** (04/12 a las 18:57 hora local, 17:57 UTC; él había dicho «hacia las 17:55 UTC»). SHA-256 `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B`: **coincide** con la maestra.
+  - Las dos horas encajan con las que declaró el 10/12 y con su commit, que está en hora de España (+01:00).
+- **Responde mi pedido 2 (SHA-256 antes o después del caso de prueba):** en la misma captura del SHA-256, justo antes del hash, aparece un `Remove-Item E:\caso\traidor\Traidor -Recurse -Force` que falla porque `autopsy.db` «está siendo utilizado en otro proceso», y detrás se ve la ventana de Autopsy abierta (*OS Accounts*, *Tags*, *Score*). Es decir, el SHA-256 del 04/12 se calculó **después** de abrir la imagen en el caso de prueba y **con Autopsy todavía abierto**. Se precisa así la desviación 4 de la entrada anterior: el primer hash que hay de su imagen es posterior a abrirla en Autopsy. La integridad no queda en duda, porque los tres hashes coinciden con los de mi maestra, calculados antes y por separado.
+- **Responde mi pedido 3 (zona horaria de su caso):** sus notas (sección 2) dicen que el caso `AFI-MohammedGhayat-P03` tiene la fuente de datos en Europe/Paris y las horas a la vista en UTC (*Tools › Options › View › Etc/GMT*), y que «todas las horas están en UTC» por decisión del grupo. Con esto queda confirmada la zona de trabajo por los cuatro y se cierra el `[FALTA]` de la L11 del anexo.
+- **Responde mi pedido 4 a medias:** la rama existe, pero falta el PR.
+- **Limitación:** el reloj de las dos capturas es el de su máquina virtual, no el de su equipo anfitrión, y no tengo forma de comprobar que estuviera en hora. Lo da por bueno el hecho de que las horas encajan con su declaración y con la hora de su commit.
+- **Línea del registro (cerrada):** copia de Mohammed Ghayat, asignada a él, `E:\caso\traidor\traidor.img` (53 687 091 200 B), en su máquina virtual forense. Obtenida de su propia descarga del enlace del cliente (27/11, zip igual al mío) y verificada contra los hashes de la maestra: SHA-256 el 04/12 a las 17:57 UTC, y MD5 y SHA-1 el 09/12 a las 12:55 UTC, las dos veces con captura y el reloj a la vista. Desviaciones 1–4 de la entrada anterior, con la 4 precisada aquí.
+- **Siguiente:** cuando termine el análisis, sus tres hashes de cierre, con captura y reloj. Cuando abra el PR de `notas-moha`, revisarlo.
