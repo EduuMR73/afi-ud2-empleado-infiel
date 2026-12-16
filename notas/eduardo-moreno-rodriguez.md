@@ -22,7 +22,7 @@ Recepción y custodia
 - [x] Copia de trabajo y sus tres hashes, con captura
 - [x] Hashes de las copias de Jesús, Sergio y Mohammed en el registro (líneas cerradas el 08/12, el 07/12 y el 11/12)
 - [x] Hashes de cierre de Mohammed: cierre definitivo el 16/12 a las 09:07 UTC (nota del 16/12 a las 10:40)
-- [ ] Hashes de cierre de Sergio: el del 07/12 a las 17:50:11 no cubre su trabajo de las 18:00 y las 18:05 (nota del 16/12 a las 10:50)
+- [x] Hashes de cierre de Sergio: el del 07/12 a las 17:50:11 no cubre su trabajo de las 18:00 y las 18:05 (nota del 16/12 a las 10:50); cierre definitivo el 16/12 a las 12:03:50 CET (nota del 16/12 a las 12:12)
 - [x] Fecha de adquisición de la imagen: no consta en el correo; se acota por los relojes (nota del 06/12 a las 18:20)
 
 Preparación del análisis
@@ -2353,3 +2353,18 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
   - Su cierre, por tanto, **no cubre** ese trabajo. Es el mismo caso que el de Mohammed. Lo más probable es que la copia siga intacta, porque Autopsy no escribe en la imagen, pero hay que **demostrarlo** con un cierre posterior.
 - **Jesús** (`notas/jesus-pedreno.md`): sin problema. Su último trabajo con Autopsy es del 06/12 a las 05:35–05:38 (*Keyword Search* y *Ingest Inbox*). Cierra el caso a las 05:39, y los hashes de cierre son de 07:58:53 a 09:10:33. Los volvió a comprobar el 08/12 de 15:08:22 a 15:24:05, con el reloj a la vista. En sus entradas del 08/12 y del 16/12 dice que no volvió a abrir la evidencia.
 - **Siguiente:** pedir a Sergio un cierre nuevo de su copia (`D:\P03\autopsy\traidor.img\traidor.img`), igual que a Mohammed: con Autopsy cerrado, los tres hashes en una sola ejecución y una captura con la ruta y el reloj a la vista. Que lo añada en sus notas como cierre definitivo, sin borrar el del 07/12, y que explique por qué el anterior no cubre las 18:00–18:05.
+
+### 2026-12-16 12:12 CET · Custodia · Copia de Sergio: cierre definitivo, línea completa
+
+- **Pregunta:** Custodia (registro: hashes de cierre de cada copia de trabajo).
+- **De dónde salen los datos:**
+  - PR #6 de Sergio (rama `cierre-sergio`, commit `0475a2609b732e996f7f9c96dc3904ab514ff939`, autor Estu JR, 16/12/2026 12:07:29 CET): entrada «16/12 · 11:40 – 12:05 · Cierre definitivo de la copia de trabajo» en `notas/sergio-estudillo.md` y captura `capturas/p1-hash-copia-sergio-cierre-definitivo.png` (blob `ef6a8f89929e9e0f4d0b16f6885069f40ed60672`, SHA-256 `d7f179185ee39b95d16921ea2d11c18e39be98653eecea74f375419cb4047e4a`).
+  - Además, me mandó por Discord una captura de la misma ejecución, guardada como `Downloads\image.png` (PNG de 1917×906, 135 923 B, SHA-256 `820f01f8ef18b6beb3c86d0e32a17bd9f89d5306c7b7b82fad4a040bb31b74da`), sin subir al repositorio.
+- **Comprobación** (abrí y leí las dos capturas enteras):
+  - **Captura del repositorio:** muestra el comando completo, en una sola ejecución de Windows PowerShell 5.1: `$p='D:\P03\autopsy\traidor.img\traidor.img'; "Inicio: …"; 'MD5','SHA1','SHA256' | ForEach-Object { Get-FileHash -Algorithm $_ -LiteralPath $p } | Format-List Algorithm,Hash,Path; "Fin: …"`. Salida: `Inicio: 16/12/2026 11:40:38 CET` y `Fin: 16/12/2026 12:03:50 CET` (10:40:38–11:03:50 UTC). MD5 `DFDFBA2231E3FA409676B1B737474288` · SHA-1 `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` · SHA-256 `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B`: **coinciden carácter a carácter** con la maestra y con los de su copia al empezar. Ruta `D:\P03\autopsy\traidor.img\traidor.img`, la de su copia. No se ve el reloj de la barra de tareas, y él lo declara como límite.
+  - **Captura de Discord:** la misma salida (`Inicio`, los tres hashes con la ruta y `Fin`) y el reloj de Windows en la barra: **12:06, 16/12/2026**. No se ve el comando.
+  - Las dos se completan: la del repositorio prueba el comando y la de Discord el reloj. Las horas `Inicio`/`Fin` las escribe `Get-Date` con el mismo reloj del sistema.
+- **Cubre todo su trabajo:** según sus notas, Autopsy estaba cerrado al calcular. El log del caso registra el último cierre el 07/12 a las 18:32:54 y no tiene entradas posteriores. Su último trabajo con el caso abierto es del 07/12 (18:00–18:32). El cierre del 16/12 es posterior a todo eso.
+- **Línea del registro (completa):** copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`. Verificada contra la maestra al recibirla (04/12 a las 13:30:45 CET) y al cierre (**definitivo: 16/12 a las 12:03:50 CET, 11:03:50 UTC**). El anterior, del 07/12 a las 17:50:11 CET, no cubre su trabajo de las 18:00–18:32. Desviaciones: la copia no sale de la maestra (nota del 07/12 a las 18:23), y trabajó con la imagen después de su primer cierre, corregido con el cierre definitivo.
+- **Revisión:** aprobé su PR #6 a las 12:10 CET; falta una segunda aprobación.
+- **Siguiente:** pasarlo al `.docx` del registro. Solo queda abierto el cierre de la maestra y de mi copia de trabajo.
