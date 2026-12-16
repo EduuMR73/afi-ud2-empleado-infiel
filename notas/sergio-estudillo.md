@@ -701,3 +701,28 @@ La captura junta las tres pantallas en orden: el `Get-Item` con el primer error,
 **Resultado**: mi copia de trabajo **no ha cambiado** durante el análisis. Los tres hashes coinciden con los del principio y con los de la maestra.
 
 **Para el registro de custodia** (se los paso a Eduardo): copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`, verificada el 04/12 a las 13:30:45 y cerrada el 07/12 a las 17:50:11, con los hashes de la tabla. Enviado a Eduardo el 07/12: la registra tal cual, como «descargada del enlace del cliente y verificada contra la maestra», sin rehacerla. [PENDIENTE: firmar el registro]
+
+### 16/12 · 11:40 – 12:05 · Cierre definitivo de la copia de trabajo
+
+**Por qué el cierre anterior no basta** (lo señala Eduardo en la revisión del 16/12): un cierre solo cubre lo que se hizo antes de él. El del 07/12 terminó a las 17:50:11, pero después volví a trabajar con el caso abierto: a las 18:00 miré *Encryption Suspected* en Autopsy (sección 3) y a las 18:05 reabrí el caso para buscar los avisos de la bandeja (sección 3, «al reabrir el caso»). El log del caso (`D:\P03\autopsy\AFI-SergioEstudillo-P03\Log\autopsy.log.0`) registra el último cierre de Autopsy el 07/12 a las **18:32:54** (`Closing current case AFI-SergioEstudillo-P03`). Entre las 17:50:11 y las 18:32:54 Autopsy tuvo la imagen abierta, y ningún hash lo cubría. Autopsy abre la imagen en solo lectura, pero eso es lo que hay que comprobar, no darlo por supuesto.
+
+**Antes de calcular**: Autopsy cerrado (no hay ningún proceso `autopsy64.exe`). Desde el 07/12 a las 18:32:54 no se ha vuelto a abrir: el log no tiene entradas posteriores y su última escritura es de esa hora. La fecha de modificación de `traidor.img` sigue siendo el 04/12 a las 12:36:19 (la de la copia).
+
+**Cálculo**: Windows PowerShell 5.1, en una sola ejecución, con la hora del sistema antes y después:
+
+```powershell
+$p='D:\P03\autopsy\traidor.img\traidor.img'; "Inicio: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss') CET"; 'MD5','SHA1','SHA256' | ForEach-Object { Get-FileHash -Algorithm $_ -LiteralPath $p } | Format-List Algorithm,Hash,Path; "Fin: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss') CET"
+```
+
+| Algoritmo | 16/12 (11:40:38 – 12:03:50 CET) | Cierre del 07/12 | Al empezar (04/12) y maestra de Eduardo | ¿Coincide? |
+|---|---|---|---|---|
+| MD5 | `DFDFBA2231E3FA409676B1B737474288` | `DFDFBA2231E3FA409676B1B737474288` | `DFDFBA2231E3FA409676B1B737474288` | ✅ |
+| SHA-1 | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | ✅ |
+| SHA-256 | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | ✅ |
+
+![Cierre definitivo de mi copia](../capturas/p1-hash-copia-sergio-cierre-definitivo.png)
+
+- La captura junta dos pantallas de la misma ejecución: arriba, la de las 11:53:43 (comando, `Inicio` y el MD5 ya calculado); abajo, la de las 12:05:27 (los tres hashes y `Fin`). **Límite**: no se ve el reloj de la barra de tareas; la hora la dan las líneas `Inicio` y `Fin`, que escribe `Get-Date` con el reloj del sistema.
+- **Resultado**: la copia **no ha cambiado** desde el 04/12, tampoco por el trabajo de las 18:00-18:32 del 07/12. Este es el **cierre definitivo**; el del 07/12 se mantiene arriba tal como se hizo.
+
+**Para el registro de custodia** (sustituye al dato de cierre anterior): copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`, verificada el 04/12 a las 13:30:45 y **cerrada definitivamente el 16/12/2026 a las 12:03:50 CET**, con los hashes de la tabla.
