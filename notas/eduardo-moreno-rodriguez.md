@@ -20,7 +20,9 @@ Recepción y custodia
 - [x] Comprobación de los tres hashes de Alan sobre la maestra, con captura (04/12)
 - [x] Diferencias con Alan detectadas y explicadas
 - [x] Copia de trabajo y sus tres hashes, con captura
-- [x] Hashes de las copias de Jesús, Sergio y Mohammed en el registro (líneas cerradas el 08/12, el 07/12 y el 11/12; faltan los hashes de cierre de Mohammed)
+- [x] Hashes de las copias de Jesús, Sergio y Mohammed en el registro (líneas cerradas el 08/12, el 07/12 y el 11/12)
+- [x] Hashes de cierre de Mohammed: cierre definitivo el 16/12 a las 09:07 UTC (nota del 16/12 a las 10:40)
+- [ ] Hashes de cierre de Sergio: el del 07/12 a las 17:50:11 no cubre su trabajo de las 18:00 y las 18:05 (nota del 16/12 a las 10:50)
 - [x] Fecha de adquisición de la imagen: no consta en el correo; se acota por los relojes (nota del 06/12 a las 18:20)
 
 Preparación del análisis
@@ -2321,3 +2323,33 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Limitación:** el reloj de las dos capturas es el de su máquina virtual, no el de su equipo anfitrión, y no tengo forma de comprobar que estuviera en hora. Lo da por bueno el hecho de que las horas encajan con su declaración y con la hora de su commit.
 - **Línea del registro (cerrada):** copia de Mohammed Ghayat, asignada a él, `E:\caso\traidor\traidor.img` (53 687 091 200 B), en su máquina virtual forense. Obtenida de su propia descarga del enlace del cliente (27/11, zip igual al mío) y verificada contra los hashes de la maestra: SHA-256 el 04/12 a las 17:57 UTC, y MD5 y SHA-1 el 09/12 a las 12:55 UTC, las dos veces con captura y el reloj a la vista. Desviaciones 1–4 de la entrada anterior, con la 4 precisada aquí.
 - **Siguiente:** cuando termine el análisis, sus tres hashes de cierre, con captura y reloj. Cuando abra el PR de `notas-moha`, revisarlo.
+
+### 2026-12-16 10:40 CET · Custodia · Copia de Mohammed: cierre definitivo, línea completa
+
+- **Pregunta:** Custodia (registro: hashes de cierre de cada copia de trabajo).
+- **De dónde salen los datos:** sus notas y capturas, ya en `main` (PR #5, fusionado el 16/12 a las 10:33 CET, merge `298ac0e`). Su rama se rehízo en un solo commit, `9f273eeeff9cebe314bc53cb2de96db93f5e118c` (autor Mohammed Ghayat Zayoun, 16/12/2026 10:20:47 CET). Lo revisé antes de aprobarlo.
+- **El cierre del 11/12 no cubre todo su trabajo.** Su cierre anterior es del 11/12 a las 16:27 UTC, pero en sus propias notas anota trabajo en Autopsy sobre la imagen el 14/12, entre las 18:12 y las 18:53 UTC: `Select`, `ComputerName`, *Web History*, `LastVisitedPidlMRU` y la carpeta Enviados. Un cierre solo certifica lo hecho antes de él. Se lo pedí por el chat del grupo el 16/12 por la mañana y repitió el cálculo.
+- **Capturas, tal como están en `main`** (SHA-256 calculado hoy con `git show origin/main:capturas/<fichero> | sha256sum`):
+
+  | Captura | Blob de git | SHA-256 |
+  |---|---|---|
+  | `capturas/p1-cierre-hashes-copia-definitivo-moha.png` | `8945f1da221a37e61b92c6f339bc7d5ac1acbf0b` | `be900f916bc4c9c8abcae0ae803cf74718aab7c2075b5d29713a1434d829be90` |
+  | `capturas/p1-cierre-hashes-copia-moha.png` (cierre anterior) | `de014475807c9bcaf01e6bcec9807fcbfe95eb8c` | `462749c4c2f0fce13bffa91657ec0230190fa28e43e01304a7051d49619af092` |
+
+- **Comprobación de las capturas** (las abrí y las leí enteras):
+  - **Cierre definitivo:** ventana de PowerShell 5.1 en su máquina virtual. Un solo comando: `"MD5","SHA1","SHA256" | ForEach-Object { Get-FileHash E:\caso\traidor\traidor.img -Algorithm $_ } | Format-List Algorithm, Hash`. Reloj de la barra de tareas: **10:07 AM, 12/16/2026** (16/12 a las 10:07 hora local, **09:07 UTC**). MD5 `DFDFBA2231E3FA409676B1B737474288` · SHA-1 `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` · SHA-256 `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B`: **coinciden carácter a carácter** con la maestra y con sus hashes del principio.
+  - **Cierre anterior:** el mismo comando, con el reloj en **5:27 PM, 12/11/2026** (11/12 a las 16:27 UTC). Los mismos tres valores.
+  - La hora encaja con su commit (10:20:47 CET, trece minutos después). Según sus notas, hizo el cálculo con Autopsy cerrado y después de terminar todo el trabajo con el caso, y el 16/12 no volvió a abrirlo: solo tapó datos en capturas que ya existían.
+- **Limitación:** como en las capturas del 11/12, el reloj es el de su máquina virtual y no puedo comprobar que estuviera en hora.
+- **Línea del registro (completa):** copia de Mohammed Ghayat, `E:\caso\traidor\traidor.img`. Verificada contra la maestra al principio (SHA-256 el 04/12 a las 17:57 UTC; MD5 y SHA-1 el 09/12 a las 12:55 UTC) y al cierre (**definitivo: 16/12 a las 09:07 UTC**; anterior: 11/12 a las 16:27 UTC, que no cubre el 14/12), siempre con captura y reloj. Desviaciones 1–4 de las notas del 10/12 y del 11/12. A eso se suma una quinta: trabajó con la imagen después de su primer cierre, y se corrigió con el cierre definitivo.
+- **Siguiente:** pasarlo al `.docx` del registro (fila 5, copias de los compañeros).
+
+### 2026-12-16 10:50 CET · Custodia · Copia de Sergio: su cierre no cubre el trabajo de después
+
+- **Qué vi:** al aplicar a las otras dos copias el mismo criterio que a la de Mohammed (trabajo anotado después del cierre), revisé las notas de Sergio y de Jesús en `main`.
+- **Sergio** (`notas/sergio-estudillo.md`): sus hashes de cierre terminan el 07/12 a las **17:50:11** (entrada «07/12 · 17:25 – 17:56»; antes cierra el caso con *Close Case*). Pero en las mismas notas anota trabajo con el caso abierto **después** de esa hora:
+  - L261: «En Autopsy (07/12, 18:00), *Analysis Results → Encryption Suspected (5)*… *File Metadata* confirma la ruta, el tamaño y el SHA-256 de `mpenginedb.db`».
+  - L144: «07/12 · 18:05 · … al reabrir el caso, la bandeja ya no tiene ningún aviso».
+  - Su cierre, por tanto, **no cubre** ese trabajo. Es el mismo caso que el de Mohammed. Lo más probable es que la copia siga intacta, porque Autopsy no escribe en la imagen, pero hay que **demostrarlo** con un cierre posterior.
+- **Jesús** (`notas/jesus-pedreno.md`): sin problema. Su último trabajo con Autopsy es del 06/12 a las 05:35–05:38 (*Keyword Search* y *Ingest Inbox*). Cierra el caso a las 05:39, y los hashes de cierre son de 07:58:53 a 09:10:33. Los volvió a comprobar el 08/12 de 15:08:22 a 15:24:05, con el reloj a la vista. En sus entradas del 08/12 y del 16/12 dice que no volvió a abrir la evidencia.
+- **Siguiente:** pedir a Sergio un cierre nuevo de su copia (`D:\P03\autopsy\traidor.img\traidor.img`), igual que a Mohammed: con Autopsy cerrado, los tres hashes en una sola ejecución y una captura con la ruta y el reloj a la vista. Que lo añada en sus notas como cierre definitivo, sin borrar el del 07/12, y que explique por qué el anterior no cubre las 18:00–18:05.
