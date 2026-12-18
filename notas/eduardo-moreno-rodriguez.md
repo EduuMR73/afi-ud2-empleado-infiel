@@ -2465,3 +2465,19 @@ foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
   - **Coherente con:** las Guest Additions de VirtualBox instaladas desde el 20/02 a las 18:37:47 y `VBoxTray` en el arranque automático (entradas anteriores).
   - **No prueba:** nada del equipo físico que lo ejecutaba. La entrega no da esos datos.
 - **Registro:** completado el campo «Descripción» de la evidencia con estos valores.
+
+### 2026-12-18 13:00 CET · Custodia · Registro firmado por los cuatro (`registro-custodia.pdf`)
+
+- **Qué:** el registro de custodia en PDF, generado desde la plantilla de los apuntes con `E:\Casos\traidor\scripts\rellenar_custodia.py` y exportado a PDF con Word para Microsoft 365. Cada perito firma a mano (firma dibujada en el PDF) en el hueco «Firma:» que lleva su nombre. Nadie tiene certificado digital en el grupo, así que la integridad del documento se controla con una cadena de hashes.
+- **Método:** cada versión se firma sobre la anterior. Al volver cada una, compruebo su SHA-256 y que el texto de las 4 páginas sea **idéntico** al de la versión anterior (extracción de texto con `pypdf`), y miro que la firma esté en su hueco. Solo entonces pasa al siguiente.
+
+| Versión | Firma | SHA-256 | Texto igual al anterior |
+|---|---|---|---|
+| v0 | — (generada por el custodio) | `1c19b4b026386f34a2f5a8fb0fce54db0fd2337e57f573df26379b4872b9d1b3` | — |
+| v1 | Jesús Alfonso Pedreño Domínguez | `e6fefa0d951a6e2c4b3f2cf92327daaae42fa950dbf4a586f05bb58f7d31d4bb` | Sí |
+| v2 | Sergio Estudillo Marabot | `2f0f8fb182c37089e79282de7697d73847feca7c116cbc32a2834276befd4278` | Sí |
+| v3 | Mohammed Ghayat Zayoun | `8e5c410e4842c424bd969426dea48ba66f27634b663d305ffa437417f9b24cca` | Sí |
+| v4 = `registro-custodia.pdf` | Eduardo Francisco Moreno Rodríguez (6 firmas) | `22318e55f100372c940ef7db729c14e1108717d913ed425180eeccd3d3af20fe` | Sí |
+
+- **Versiones anuladas** (se conservan, no se borran): una v0 sin huecos de firma con nombre y una v1 en la que la firma de Jesús no decía de quién era. Se rehízo la plantilla para que cada hueco lleve el nombre de quien firma.
+- **Límite:** una firma dibujada no protege el PDF como una firma con certificado. Lo que lo protege es la cadena: cualquiera puede recalcular el SHA-256 del fichero del repositorio y compararlo con el de esta tabla.
