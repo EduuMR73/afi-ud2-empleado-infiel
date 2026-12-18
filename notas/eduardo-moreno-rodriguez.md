@@ -2204,6 +2204,33 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Anexo:** quitados los supuestos de H12, H13 y H14 y el [FALTA] que pedía aceptarlos.
 - **Siguiente:** que el informe final diga lo mismo; el horario real, si lo da InnovaTech, permitiría responder esa parte de la P5.
 
+### 2026-12-18 11:35 CET · P8 · Ligueitor y Palomitas: segunda fuente en la `$MFT` (H24)
+
+- **Pregunta:** P8 (comprobaciones negativas: ¿hay algún fichero llamado Ligueitor o Palomitas?).
+- **Por qué:** la búsqueda por nombre de Mohammed (*File Search by Attributes* de Autopsy, H24) no tiene segunda fuente. La `$MFT` lista todos los ficheros y carpetas de C:, también los borrados cuya entrada sigue en la tabla, así que es una fuente independiente de Autopsy.
+- **Esperaba:** ninguna coincidencia, como en Autopsy.
+- **Fuente:** la salida de MFTECmd 1.2.2.1 del 06/12 (`salidas\mftecmd\mft.csv`, SHA-256 `f3b94fd190cbed0e9af611520b36a94fd8e8d266a492b8150c40b8845f885fb9`; entrada «2026-12-06 20:30 CET · P4»). **No se abre la imagen:** solo se lee el CSV ya exportado.
+- **Comando** (Git Bash, ripgrep 14.1.1; salida guardada en `salidas\h24-busqueda-mft\busqueda-ligueitor-palomitas.txt`, SHA-256 `58ccad8af2d52ee1cb38d5b128ea49a455a90f231b1eccf0a9fc50ebf7f9dd75`):
+  ```
+  $ rg -i -c 'ligueitor' mft.csv      -> 0
+  $ rg -i -c 'palomitas' mft.csv      -> 0
+  $ rg -i -c 'social-query' mft.csv   -> 5   (control)
+  -> 11:35:27 → 11:36:15 CET · 445 082 filas (443 978 en uso y 721 no en uso, es decir, borradas)
+  ```
+
+| Parte del comando | Qué hace |
+|---|---|
+| `rg -i` | Busca sin distinguir mayúsculas de minúsculas |
+| `-c` | Cuenta las filas que coinciden en vez de mostrarlas |
+| Búsqueda en la fila entera | Cubre el nombre del fichero y también la ruta de su carpeta |
+
+- **Control positivo:** «social-query» da 5 filas, los cinco accesos directos de `Users\Richard\AppData\Roaming\Microsoft\Windows\Recent` (`social-query.lnk`, `social-query-2.0.lnk`, `social-query-view.lnk`, `social-query-model.lnk` y `social-query-controller.lnk`). La búsqueda funciona sobre este CSV.
+- **Lectura:**
+  - **Hecho:** en la `$MFT` de C: no hay ningún fichero ni carpeta con «ligueitor» o «palomitas» en el nombre o en la ruta, ni entre los ficheros en uso ni entre las 721 entradas borradas.
+  - **Límite:** no cubre ficheros con otro nombre, entradas de la `$MFT` ya reutilizadas, el contenido de los ficheros, ni otras unidades (la memoria USB no se entregó).
+- **Captura:** `capturas/p8-mft-busqueda-ligueitor-palomitas.png` [PENDIENTE: repetir en PowerShell con el reloj a la vista].
+- **Siguiente:** completar la segunda fuente de H24 cuando la ficha pase al anexo.
+
 ---
 
 ## 3 · Cierre de la custodia
