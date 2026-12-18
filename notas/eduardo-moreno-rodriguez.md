@@ -35,7 +35,7 @@ Parte 1 · Las ocho preguntas (actualizado el 07/12 a las 17:50; antes ponía «
 - [x] P2 · Usuario de Richard y último inicio de sesión · notas del 06/12 a las 19:10 y 19:13
 - [x] P3 · Nombre del equipo y versión del sistema operativo · notas del 06/12 a las 19:17 y 19:22
 - [x] P4 · Memorias USB: cuál y cuándo · notas del 06/12 de 19:30 a 21:18 y del 07/12 de 15:45 (conclusión) a 16:27 [falta: capturas del resultado (INF-7)]
-- [x] P5 · Uso personal en horario de trabajo (fútbol, rock, películas) · nota de las 22:05 [pendiente: el grupo acepta los dos supuestos de horario]
+- [x] P5 · Uso personal en horario de trabajo (fútbol, rock, películas) · nota de las 22:05 · sin horario supuesto (decisión del grupo, entrada del 18/12)
 - [x] P6 · ¿Tenía previsto ir a algún sitio y cómo? · nota del 06/12 a las 21:12
 - [x] P7 · Navegador no Microsoft que se abre al iniciar sesión · notas del 06/12 de 20:57 a 21:04
 - [x] P8 · ¿Envió información de la empresa por correo? · notas del 06/12 a las 22:55 y del 07/12 a las 14:10 y 15:30 (versión final)
@@ -2195,6 +2195,43 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Anexo:** escritas las fichas H02 y H03 en lugar del [FALTA] de la P2, actualizados el índice y el estado. `anexo-hallazgos-v2.md` SHA-256 `791e33aca7b151e22192c5c36501ad668b22a8267f45921f7c0c0be94a9e2d39`. Sin capturas nuevas.
 - **Siguiente:** subir todo al PR #3 en una tanda.
 
+### 2026-12-18 · P5 · Decisión del grupo: no se supone ningún horario
+
+- **Pregunta:** P5 (uso personal en horario de trabajo).
+- **Qué cambia:** el 06/12 a las 22:05 evalué la actividad con dos jornadas supuestas (intensiva de 08:00 a 15:00 y partida de 09:00 a 18:00) y las llevé al anexo (H12 a H14). Esa entrada queda como estaba, porque es lo que hice ese día; **ya no vale como criterio**.
+- **Decisión (18/12):** el informe y el anexo dan solo hechos: día de la semana y hora en UTC y en hora local. El encargo no da el horario de Richard, así que **no se puede determinar si el uso personal fue en horario de trabajo**. Un perito cuenta lo que muestran las pruebas; una jornada supuesta no sale de ninguna.
+- **Por qué ahora:** la v4 del informe ya no suponía horario, pero el anexo sí, y Jesús y Mohammed habían tomado las dos jornadas del anexo. Jesús quitó la suya de sus notas (PR #11) y avisó de la contradicción.
+- **Anexo:** quitados los supuestos de H12, H13 y H14 y el [FALTA] que pedía aceptarlos.
+- **Siguiente:** que el informe final diga lo mismo; el horario real, si lo da InnovaTech, permitiría responder esa parte de la P5.
+
+### 2026-12-18 11:35 CET · P8 · Ligueitor y Palomitas: segunda fuente en la `$MFT` (H24)
+
+- **Pregunta:** P8 (comprobaciones negativas: ¿hay algún fichero llamado Ligueitor o Palomitas?).
+- **Por qué:** la búsqueda por nombre de Mohammed (*File Search by Attributes* de Autopsy, H24) no tiene segunda fuente. La `$MFT` lista todos los ficheros y carpetas de C:, también los borrados cuya entrada sigue en la tabla, así que es una fuente independiente de Autopsy.
+- **Esperaba:** ninguna coincidencia, como en Autopsy.
+- **Fuente:** la salida de MFTECmd 1.2.2.1 del 06/12 (`salidas\mftecmd\mft.csv`, SHA-256 `f3b94fd190cbed0e9af611520b36a94fd8e8d266a492b8150c40b8845f885fb9`; entrada «2026-12-06 20:30 CET · P4»). **No se abre la imagen:** solo se lee el CSV ya exportado.
+- **Comando** (Git Bash, ripgrep 14.1.1; salida guardada en `salidas\h24-busqueda-mft\busqueda-ligueitor-palomitas.txt`, SHA-256 `58ccad8af2d52ee1cb38d5b128ea49a455a90f231b1eccf0a9fc50ebf7f9dd75`):
+  ```
+  $ rg -i -c 'ligueitor' mft.csv      -> 0
+  $ rg -i -c 'palomitas' mft.csv      -> 0
+  $ rg -i -c 'social-query' mft.csv   -> 5   (control)
+  -> 11:35:27 → 11:36:15 CET · 445 082 filas (443 978 en uso y 721 no en uso, es decir, borradas)
+  ```
+
+| Parte del comando | Qué hace |
+|---|---|
+| `rg -i` | Busca sin distinguir mayúsculas de minúsculas |
+| `-c` | Cuenta las filas que coinciden en vez de mostrarlas |
+| Búsqueda en la fila entera | Cubre el nombre del fichero y también la ruta de su carpeta |
+
+- **Control positivo:** «social-query» da 5 filas, los cinco accesos directos de `Users\Richard\AppData\Roaming\Microsoft\Windows\Recent` (`social-query.lnk`, `social-query-2.0.lnk`, `social-query-view.lnk`, `social-query-model.lnk` y `social-query-controller.lnk`). La búsqueda funciona sobre este CSV.
+- **Lectura:**
+  - **Hecho:** en la `$MFT` de C: no hay ningún fichero ni carpeta con «ligueitor» o «palomitas» en el nombre o en la ruta, ni entre los ficheros en uso ni entre las 721 entradas borradas.
+  - **Límite:** no cubre ficheros con otro nombre, entradas de la `$MFT` ya reutilizadas, el contenido de los ficheros, ni otras unidades (la memoria USB no se entregó).
+- **Repetición con captura** (18/12, 12:07:53 → 12:08:48 CET, Windows PowerShell 5.1, `Select-String -SimpleMatch`, sin distinguir mayúsculas): `ligueitor` 0 · `palomitas` 0 · `social-query` 5. El mismo resultado con una segunda herramienta.
+- **Captura:** `capturas/p8-mft-busqueda-ligueitor-palomitas.png` (pantalla completa: comando, los tres recuentos y el reloj de Windows).
+- **Siguiente:** completar la segunda fuente de H24 cuando la ficha pase al anexo.
+
 ---
 
 ## 3 · Cierre de la custodia
@@ -2368,3 +2405,80 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Línea del registro (completa):** copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`. Verificada contra la maestra al recibirla (04/12 a las 13:30:45 CET) y al cierre (**definitivo: 16/12 a las 12:03:50 CET, 11:03:50 UTC**). El anterior, del 07/12 a las 17:50:11 CET, no cubre su trabajo de las 18:00–18:32. Desviaciones: la copia no sale de la maestra (nota del 07/12 a las 18:23), y trabajó con la imagen después de su primer cierre, corregido con el cierre definitivo.
 - **Revisión:** aprobé su PR #6 a las 12:10 CET; falta una segunda aprobación.
 - **Siguiente:** pasarlo al `.docx` del registro. Solo queda abierto el cierre de la maestra y de mi copia de trabajo.
+
+### 2026-12-18 11:09 CET · Custodia · Cierre de la maestra y de mi copia de trabajo
+
+- **Pregunta:** Custodia (registro: hashes de cierre de la maestra y de cada copia).
+- **Por qué ahora:** es lo último que se le hace a la imagen. Antes revisé uno a uno los pendientes del informe y del anexo, y ninguno necesita abrir mi copia: todos se resuelven con notas, capturas o salidas ya exportadas (la búsqueda de H24 se hizo sobre `mft.csv`). Si después hiciera falta volver a la imagen, este cierre ya no la cubriría y habría que repetirlo.
+- **Antes de calcular:** Autopsy cerrado; nadie más usa `E:`.
+- **Esperaba:** los mismos tres hashes del 04/12 en las dos imágenes.
+- **Comando** (Windows PowerShell 5.1.26100.9818, una sola ejecución; la hora de cada línea es la de **inicio** de ese hash):
+
+```
+$f = 'E:\Casos\traidor\img\traidor.img','E:\Casos\traidor\trabajo\traidor-trabajo-eduardo.img'
+foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
+  "{0}  {1,-6} {2}  {3}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $a, (Get-FileHash $x -Algorithm $a).Hash, $x } }
+-> 2026-12-18 11:09:45  MD5    DFDFBA2231E3FA409676B1B737474288  maestra
+-> 2026-12-18 11:17:41  SHA1   F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C  maestra
+-> 2026-12-18 11:25:33  SHA256 66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B  maestra
+-> 2026-12-18 11:33:26  MD5    DFDFBA2231E3FA409676B1B737474288  copia
+-> 2026-12-18 11:42:28  SHA1   F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C  copia
+-> 2026-12-18 11:50:37  SHA256 66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B  copia
+-> Inicio 11:09:44 · Fin 11:58:44 CET (Get-History: StartExecutionTime y EndExecutionTime del mismo comando,
+   captura capturas/custodia-cierre-fin-get-history-eduardo.png, con el reloj a la vista)
+-> Captura: capturas/custodia-cierre-maestra-copia-eduardo.png (pantalla completa: las dos rutas, los seis hashes y el reloj de Windows, 12:01 del 18/12/2026)
+```
+
+| Parte del comando | Qué hace |
+|---|---|
+| `$f = '…','…'` | Lista de las dos imágenes: la maestra y mi copia de trabajo |
+| `foreach ($a in 'MD5','SHA1','SHA256')` | Calcula los tres algoritmos sobre cada imagen |
+| `Get-Date -Format …` | Anota la hora (del reloj del sistema, CET) en que empieza cada cálculo |
+| `(Get-FileHash $x -Algorithm $a).Hash` | Devuelve solo el valor, entero (el 04/12 la tabla de PowerShell lo cortó) |
+
+- **Comparación** (carácter a carácter con los del 04/12, nota de las 12:16 y 12:52 CET y nota de la copia de las 13:20 CET):
+  - Maestra: MD5 ✓ · SHA-1 ✓ · SHA-256 ✓
+  - Copia de trabajo: MD5 ✓ · SHA-1 ✓ · SHA-256 ✓
+- **Lectura:**
+  - **Hecho:** los seis hashes coinciden carácter a carácter con los del 04/12. La maestra y mi copia de trabajo no cambiaron en un solo bit entre el 04/12 y el cierre.
+  - **Por qué importa:** cierra la cadena de custodia. Todo lo que el grupo analizó sale de una evidencia que se mantuvo íntegra de principio a fin.
+- **Línea del registro:** fila de cierre, 18/12/2026 de 11:09:44 a 11:58:44 CET (10:09:44 a 10:58:44 UTC), custodio Eduardo Francisco Moreno Rodríguez. Con esto quedan cerradas las cinco imágenes: la maestra, mi copia y las copias de Jesús (06/12, repetido el 08/12), Mohammed (16/12) y Sergio (16/12).
+- **Siguiente:** pasarlo al registro (`.docx` → PDF firmado, `registro-custodia.pdf`) y decidir el destino final de la evidencia.
+
+### 2026-12-18 12:10 CET · P8 · No abrí el enlace de Google Drive de Richard
+
+- **Pregunta:** P8 (el informe dice que no se descargó el fichero de Drive y que no se probó la contraseña, H19).
+- **Por qué:** el enlace está en un correo de la imagen, pero el fichero está en una cuenta personal de Richard, fuera de la evidencia entregada, y el encargo no autoriza a acceder a ella. Abrirlo sería salir del alcance y, además, dejaría rastro en una cuenta ajena.
+- **Comprobación:** no me fío solo de la memoria. Copié el historial de todos los navegadores de mi equipo (Chrome: perfiles Default, Profile 1, Profile 2 e invitado; Opera GX; Edge) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query»: **0 coincidencias** en 7 830 URL. Las copias se borraron después de la consulta.
+- **Límite:** un historial se puede borrar, y no cubre otro equipo ni el móvil. Lo que consta es mi declaración y que en mi equipo no hay rastro.
+- **Declaración:** no abrí el enlace ni descargué el fichero.
+
+### 2026-12-18 12:35 CET · Custodia · Datos del disco para el registro (modelo, serie y capacidad)
+
+- **Pregunta:** Custodia (la plantilla pide «marca, modelo, n.º de serie, capacidad» de la evidencia, y el registro tenía ese hueco).
+- **Fuente:** la salida de EvtxECmd 1.0.0.1 del 06/12 (`salidas\evtxecmd\partition-diagnostic.csv`, SHA-256 `063febcf271d07a6db1cb6c83c0c9e0c240d35b12c193120a555752351ac240d`), que sale de `Microsoft-Windows-Partition%4Diagnostic.evtx` exportado de la imagen. Ya la usé para la P4 (entrada de los eventos 1006). **No se abre la imagen.**
+- **Dato** (evento 1006, EventRecordId 1, 2023-02-20 18:27:26 UTC, el primer arranque; los otros arranques dan lo mismo):
+  ```
+  Model: VBOX HARDDISK · Manufacturer: NULL · SCSI SerialNumber: VB6a427ceb-3c24bfd6 · Capacity: 53687091200
+  ```
+- **Lectura:**
+  - **Hecho:** el disco del equipo es un disco virtual de VirtualBox, con n.º de serie `VB6a427ceb-3c24bfd6`. Su capacidad, 53 687 091 200 bytes, es **exactamente** el tamaño de `traidor.img`: la imagen es el disco entero, sin que falte ni sobre un byte.
+  - **Coherente con:** las Guest Additions de VirtualBox instaladas desde el 20/02 a las 18:37:47 y `VBoxTray` en el arranque automático (entradas anteriores).
+  - **No prueba:** nada del equipo físico que lo ejecutaba. La entrega no da esos datos.
+- **Registro:** completado el campo «Descripción» de la evidencia con estos valores.
+
+### 2026-12-18 13:00 CET · Custodia · Registro firmado por los cuatro (`registro-custodia.pdf`)
+
+- **Qué:** el registro de custodia en PDF, generado desde la plantilla de los apuntes con `E:\Casos\traidor\scripts\rellenar_custodia.py` y exportado a PDF con Word para Microsoft 365. Cada perito firma a mano (firma dibujada en el PDF) en el hueco «Firma:» que lleva su nombre. Nadie tiene certificado digital en el grupo, así que la integridad del documento se controla con una cadena de hashes.
+- **Método:** cada versión se firma sobre la anterior. Al volver cada una, compruebo su SHA-256 y que el texto de las 4 páginas sea **idéntico** al de la versión anterior (extracción de texto con `pypdf`), y miro que la firma esté en su hueco. Solo entonces pasa al siguiente.
+
+| Versión | Firma | SHA-256 | Texto igual al anterior |
+|---|---|---|---|
+| v0 | — (generada por el custodio) | `1c19b4b026386f34a2f5a8fb0fce54db0fd2337e57f573df26379b4872b9d1b3` | — |
+| v1 | Jesús Alfonso Pedreño Domínguez | `e6fefa0d951a6e2c4b3f2cf92327daaae42fa950dbf4a586f05bb58f7d31d4bb` | Sí |
+| v2 | Sergio Estudillo Marabot | `2f0f8fb182c37089e79282de7697d73847feca7c116cbc32a2834276befd4278` | Sí |
+| v3 | Mohammed Ghayat Zayoun | `8e5c410e4842c424bd969426dea48ba66f27634b663d305ffa437417f9b24cca` | Sí |
+| v4 = `registro-custodia.pdf` | Eduardo Francisco Moreno Rodríguez (6 firmas) | `22318e55f100372c940ef7db729c14e1108717d913ed425180eeccd3d3af20fe` | Sí |
+
+- **Versiones anuladas** (se conservan, no se borran): una v0 sin huecos de firma con nombre y una v1 en la que la firma de Jesús no decía de quién era. Se rehízo la plantilla para que cada hueco lleve el nombre de quien firma.
+- **Límite:** una firma dibujada no protege el PDF como una firma con certificado. Lo que lo protege es la cadena: cualquiera puede recalcular el SHA-256 del fichero del repositorio y compararlo con el de esta tabla.
