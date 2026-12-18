@@ -35,7 +35,7 @@ Parte 1 · Las ocho preguntas (actualizado el 07/12 a las 17:50; antes ponía «
 - [x] P2 · Usuario de Richard y último inicio de sesión · notas del 06/12 a las 19:10 y 19:13
 - [x] P3 · Nombre del equipo y versión del sistema operativo · notas del 06/12 a las 19:17 y 19:22
 - [x] P4 · Memorias USB: cuál y cuándo · notas del 06/12 de 19:30 a 21:18 y del 07/12 de 15:45 (conclusión) a 16:27 [falta: capturas del resultado (INF-7)]
-- [x] P5 · Uso personal en horario de trabajo (fútbol, rock, películas) · nota de las 22:05 [pendiente: el grupo acepta los dos supuestos de horario]
+- [x] P5 · Uso personal en horario de trabajo (fútbol, rock, películas) · nota de las 22:05 · sin horario supuesto (decisión del grupo, entrada del 18/12)
 - [x] P6 · ¿Tenía previsto ir a algún sitio y cómo? · nota del 06/12 a las 21:12
 - [x] P7 · Navegador no Microsoft que se abre al iniciar sesión · notas del 06/12 de 20:57 a 21:04
 - [x] P8 · ¿Envió información de la empresa por correo? · notas del 06/12 a las 22:55 y del 07/12 a las 14:10 y 15:30 (versión final)
@@ -2194,6 +2194,15 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
   - Los otros tres 4625 son todos contra Richard, con contraseña incorrecta y tipo 2. El de las 18:41:02 lo lanza `msedge.exe`; los de las 18:38:35 y 22:54:47 los lanza `svchost.exe`.
 - **Anexo:** escritas las fichas H02 y H03 en lugar del [FALTA] de la P2, actualizados el índice y el estado. `anexo-hallazgos-v2.md` SHA-256 `791e33aca7b151e22192c5c36501ad668b22a8267f45921f7c0c0be94a9e2d39`. Sin capturas nuevas.
 - **Siguiente:** subir todo al PR #3 en una tanda.
+
+### 2026-12-18 · P5 · Decisión del grupo: no se supone ningún horario
+
+- **Pregunta:** P5 (uso personal en horario de trabajo).
+- **Qué cambia:** el 06/12 a las 22:05 evalué la actividad con dos jornadas supuestas (intensiva de 08:00 a 15:00 y partida de 09:00 a 18:00) y las llevé al anexo (H12 a H14). Esa entrada queda como estaba, porque es lo que hice ese día; **ya no vale como criterio**.
+- **Decisión (18/12):** el informe y el anexo dan solo hechos: día de la semana y hora en UTC y en hora local. El encargo no da el horario de Richard, así que **no se puede determinar si el uso personal fue en horario de trabajo**. Un perito cuenta lo que muestran las pruebas; una jornada supuesta no sale de ninguna.
+- **Por qué ahora:** la v4 del informe ya no suponía horario, pero el anexo sí, y Jesús y Mohammed habían tomado las dos jornadas del anexo. Jesús quitó la suya de sus notas (PR #11) y avisó de la contradicción.
+- **Anexo:** quitados los supuestos de H12, H13 y H14 y el [FALTA] que pedía aceptarlos.
+- **Siguiente:** que el informe final diga lo mismo; el horario real, si lo da InnovaTech, permitiría responder esa parte de la P5.
 
 ---
 
