@@ -43,6 +43,7 @@ Se declaran tal como ocurrieron. El custodio las recoge también en el registro 
 2. **Solo lectura.** `traidor.img` no se marcó como solo lectura después de descomprimirla.
 3. **Hash al descomprimir.** El 27/11 solo se verificó el SHA-256 del zip, no el de la imagen. El primer hash de la imagen es el SHA-256 del 04/12 (≈17:57 UTC); el MD5 y el SHA-1 son del 09/12 (≈12:55 UTC).
 4. **Caso de prueba en Autopsy.** El 04/12, antes de tener el enunciado del P03, cargué la imagen en un caso de prueba de Autopsy que después borré. El SHA-256 de ese día se calculó **antes** de abrir ese caso de prueba. El caso del proyecto, `AFI-MohammedGhayat-P03`, se creó el 09/12 a las 18:28 UTC, después de calcular los tres hashes.
+   *Aclaración (16/12):* según recuerdo, el 04/12 calculé el SHA-256 de `traidor.img` antes de abrir la imagen en el caso de prueba, pero **de ese cálculo no hay captura**. La única captura de ese día, `p1-copia-sha256-moha.png` (17:57 UTC), es posterior a abrir el caso de prueba: justo antes del hash, el `Remove-Item` de la carpeta del caso falla porque `autopsy.db` está en uso, y detrás se ve Autopsy abierto. Por tanto, el primer hash de mi copia **con prueba** es posterior a abrirla en Autopsy.
 
 **Efecto sobre la evidencia: ninguno.** Los tres hashes de mi copia coinciden con los de la maestra y no cambiaron hasta el cierre (ver «Cierre de la custodia de mi copia»), así que la copia es idéntica bit a bit a la maestra. Lo que se pierde con estas diferencias es trazabilidad (no hay hash de la imagen entre el 27/11 y el 04/12), no integridad.
 
