@@ -727,3 +727,16 @@ $p='D:\P03\autopsy\traidor.img\traidor.img'; "Inicio: $(Get-Date -Format 'dd/MM/
 - **Resultado**: la copia **no ha cambiado** desde el 04/12, tampoco por el trabajo de las 18:00-18:32 del 07/12. Este es el **cierre definitivo**; el del 07/12 se mantiene arriba tal como se hizo.
 
 **Para el registro de custodia** (sustituye al dato de cierre anterior): copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`, verificada el 04/12 a las 13:30:45 y **cerrada definitivamente el 16/12/2026 a las 12:03:50 CET**, con los hashes de la tabla.
+
+## 6. Comprobaciones finales
+
+### 18/12 · 13:20 · No abrí el enlace de Google Drive de Richard
+
+- **Pregunta**: P8 (el informe, apartado 3.9, dice que no se descargó el fichero de Drive ni se probó la contraseña, H19). El grupo pide que cada perito lo confirme.
+- **Por qué**: el enlace está en un correo de la imagen, pero el fichero está en una cuenta personal de Richard, fuera de la evidencia, y el encargo no autoriza a acceder a ella. Abrirlo sería salir del alcance y dejaría rastro en una cuenta ajena.
+- **Comprobación**: no me fío solo de la memoria. Copié a una carpeta temporal el historial (`History`) de todos los perfiles de navegador de mi equipo: Chrome (Default, Profile 1, Profile 3 y Profile 4), Edge (Default) y Opera GX (Default). Abrí las copias en solo lectura con Python (`sqlite3`, `mode=ro`) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query» en las URL, en los títulos y en las descargas.
+- **Resultado** (18/12/2026, 13:20:49 CET): **0 coincidencias y 0 descargas** en 5 640 URL (Chrome 91 + 250 + 5 + 251, Edge 659, Opera GX 4 384).
+- **Control positivo**: «github.com» da 432 coincidencias en las mismas copias, así que la búsqueda funciona.
+- **Después**: borré las copias (13:20:56 CET).
+- **Límite**: un historial se puede borrar, y no cubre el móvil ni otro equipo. Lo que consta es mi declaración y que en este equipo no hay rastro. Sin captura.
+- **Declaración**: no abrí el enlace ni descargué el fichero.
