@@ -2215,7 +2215,8 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
   $ rg -i -c 'ligueitor' mft.csv      -> 0
   $ rg -i -c 'palomitas' mft.csv      -> 0
   $ rg -i -c 'social-query' mft.csv   -> 5   (control)
-  -> 11:35:27 → 11:36:15 CET · 445 082 filas (443 978 en uso y 721 no en uso, es decir, borradas)
+  -> 11:35:27 → 11:36:15 CET · 445 082 líneas de texto = 444 699 registros de la $MFT (443 978 en uso y 721 no en uso, es decir, borradas)
+     + 383 líneas de continuación: campos entre comillas que ocupan varias líneas (contenido del flujo Zone.Identifier: ZoneId, ReferrerUrl y HostUrl)
   ```
 
 | Parte del comando | Qué hace |
@@ -2226,7 +2227,7 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 
 - **Control positivo:** «social-query» da 5 filas, los cinco accesos directos de `Users\Richard\AppData\Roaming\Microsoft\Windows\Recent` (`social-query.lnk`, `social-query-2.0.lnk`, `social-query-view.lnk`, `social-query-model.lnk` y `social-query-controller.lnk`). La búsqueda funciona sobre este CSV.
 - **Lectura:**
-  - **Hecho:** en la `$MFT` de C: no hay ningún fichero ni carpeta con «ligueitor» o «palomitas» en el nombre o en la ruta, ni entre los ficheros en uso ni entre las 721 entradas borradas.
+  - **Hecho:** en la `$MFT` de C: no hay ningún fichero ni carpeta con «ligueitor» o «palomitas» en el nombre o en la ruta, ni entre los ficheros en uso ni entre las 721 entradas borradas. `rg` busca línea a línea, así que también cubre las 383 líneas de continuación. *(Recuento corregido el 18/12 a raíz de la revisión de Jesús en el PR #15: antes decía «445 082 filas», que son líneas, no registros.)*
   - **Límite:** no cubre ficheros con otro nombre, entradas de la `$MFT` ya reutilizadas, el contenido de los ficheros, ni otras unidades (la memoria USB no se entregó).
 - **Repetición con captura** (18/12, 12:07:53 → 12:08:48 CET, Windows PowerShell 5.1, `Select-String -SimpleMatch`, sin distinguir mayúsculas): `ligueitor` 0 · `palomitas` 0 · `social-query` 5. El mismo resultado con una segunda herramienta.
 - **Captura:** `capturas/p8-mft-busqueda-ligueitor-palomitas.png` (pantalla completa: comando, los tres recuentos y el reloj de Windows).
