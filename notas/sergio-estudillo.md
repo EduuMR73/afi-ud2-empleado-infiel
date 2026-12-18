@@ -416,7 +416,7 @@ Para cada pregunta: el artefacto, la herramienta y su versión, lo que hice, lo 
 - La subclave `0067` existe (escrita a las 2023-02-22 00:27:42 UTC), pero **no tiene ningún valor**: Windows no guardó la hora de la última desconexión. No puedo decir cuándo se retiró la memoria. Pudo quitarse con el equipo apagado o sin que Windows lo registrara.
 - La hora de *USB Device Attached* (00:27:42) es la de la última conexión (`0066`): las dos fuentes cuadran.
 
-**Conclusión de P4**: **sí**, se conectó una memoria USB **Kingston DataTraveler** (3.0 / 100 G3) con n.º de serie **`002618525C8EF0B0E87D2853`**. La primera vez fue el **20/02/2023 a las 20:09:49 UTC** (21:09 en Madrid) y la última conexión registrada, el **22/02/2023 a las 00:27:42 UTC** (01:27 en Madrid). Las dos fuera del horario laboral. La política de InnovaTech prohíbe conectar memorias USB.
+**Conclusión de P4**: **sí**, se conectó una memoria USB **Kingston DataTraveler** (3.0 / 100 G3) con n.º de serie **`002618525C8EF0B0E87D2853`**. La primera vez fue el **20/02/2023 a las 20:09:49 UTC** (21:09 en Madrid) y la última conexión registrada, el **22/02/2023 a las 00:27:42 UTC** (01:27 en Madrid): la primera, un lunes por la noche, y la última, de madrugada. La política de InnovaTech prohíbe conectar memorias USB.
 
 **07/12 · 16:58 – 17:00 · Letra de unidad de la Kingston**
 
@@ -437,18 +437,19 @@ Para cada pregunta: el artefacto, la herramienta y su versión, lo que hice, lo 
   - Opera: `/img_traidor.img/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History`
   - Firefox: `places.sqlite` del perfil de Firefox de Richard
   - Edge: `History` del perfil de Edge
-- **Supuesto de horario**: el cliente **no indica el horario laboral**. Tomo como referencia de lunes a viernes, de 9:00 a 18:00, hora de Madrid. [PENDIENTE: que el cliente lo confirme; acordarlo con el grupo para el informe]
+- ~~**Supuesto de horario**: el cliente **no indica el horario laboral**. Tomo como referencia de lunes a viernes, de 9:00 a 18:00, hora de Madrid. [PENDIENTE: que el cliente lo confirme; acordarlo con el grupo para el informe]~~
+- **Corrección (18/12/2026)**: el grupo acuerda por Discord no suponer ningún horario. El encargo no da el de Richard, así que dejo el día y la hora de cada hecho, quito la columna «¿En horario laboral?» de la tabla y rehago la conclusión. En la conclusión de P4 cambio «Las dos fuera del horario laboral» por el día y el momento de cada conexión. Las horas y las capturas no cambian. Según InnovaTech, su política prohíbe el uso personal sin limitarlo a una franja horaria.
 - Días de la semana: 20/02/2023 = lunes, 21/02 = martes, 22/02 = miércoles. Hora de Madrid = UTC+1.
 
-| Cuándo, UTC (Madrid) | Navegador | Qué | ¿En horario laboral? | Captura |
-|---|---|---|---|---|
-| Lun. 20/02 18:43-20:17 (19:43-21:17) | Opera | Mundo Deportivo, noticias del FC Barcelona y vídeos del Barça | No (tarde) | `p5-autopsy-web-search-20-21feb` |
-| Lun. 20/02 22:56 → mar. 21/02 01:37 (23:56-02:37) | Opera | Búsqueda «heavy metal classics» y lista de YouTube (Iron Maiden, Metallica, Black Sabbath, Judas Priest…) | No (noche) | `p5-autopsy-web-search-20-21feb` |
-| **Mar. 21/02 13:11-17:51 (14:11-18:51)** | Opera | Búsquedas «barsa» y «spider cule», Marca, Sport y **lista de YouTube con 10 vídeos de entrevistas del Barça** | **Sí** | `p5-autopsy-web-history-futbol-martes` |
-| Mar. 21/02 23:19-23:26 (00:19-00:26) | Opera | «elmundo deportivo» | No | `p5-autopsy-web-search-20-21feb` |
-| **Mié. 22/02 14:11-17:00 (15:11-18:00)** | Opera | Búsquedas «rock songs» y «rock playlist» y **lista de rock en YouTube** (Nirvana, AC/DC, Bon Jovi, Pink Floyd, Metallica, Oasis…) | **Sí** | `p5-autopsy-web-search-22feb`, `p5-autopsy-web-history-rock-pelicula-miercoles` |
-| **Mié. 22/02 14:29:30-14:29:44 (15:29)** | Firefox | Busca **«trabajo basura español download»** y entra en rebeldemule (foro de descargas), cine24h y cuevana (webs para ver películas gratis): ***Trabajo basura* (Office Space, 1999)** | **Sí** | `p5-autopsy-web-search-22feb`, `p5-autopsy-web-history-rock-pelicula-miercoles` |
-| Mié. 22/02 14:34:08-14:34:19 (15:34) | Edge | Busca «vlc» y descarga `C:\Users\Richard\Downloads\vlc-3.0.18-win64.exe` | Sí | `p5-autopsy-web-history-rock-pelicula-miercoles` |
+| Cuándo, UTC (Madrid) | Navegador | Qué | Captura |
+|---|---|---|---|
+| Lun. 20/02 18:43-20:17 (19:43-21:17) | Opera | Mundo Deportivo, noticias del FC Barcelona y vídeos del Barça | `p5-autopsy-web-search-20-21feb` |
+| Lun. 20/02 22:56 → mar. 21/02 01:37 (23:56-02:37) | Opera | Búsqueda «heavy metal classics» y lista de YouTube (Iron Maiden, Metallica, Black Sabbath, Judas Priest…) | `p5-autopsy-web-search-20-21feb` |
+| Mar. 21/02 13:11-17:51 (14:11-18:51) | Opera | Búsquedas «barsa» y «spider cule», Marca, Sport y **lista de YouTube con 10 vídeos de entrevistas del Barça** | `p5-autopsy-web-history-futbol-martes` |
+| Mar. 21/02 23:19-23:26 (00:19-00:26) | Opera | «elmundo deportivo» | `p5-autopsy-web-search-20-21feb` |
+| Mié. 22/02 14:11-17:00 (15:11-18:00) | Opera | Búsquedas «rock songs» y «rock playlist» y **lista de rock en YouTube** (Nirvana, AC/DC, Bon Jovi, Pink Floyd, Metallica, Oasis…) | `p5-autopsy-web-search-22feb`, `p5-autopsy-web-history-rock-pelicula-miercoles` |
+| Mié. 22/02 14:29:30-14:29:44 (15:29) | Firefox | Busca **«trabajo basura español download»** y entra en rebeldemule (foro de descargas), cine24h y cuevana (webs para ver películas gratis): ***Trabajo basura* (Office Space, 1999)** | `p5-autopsy-web-search-22feb`, `p5-autopsy-web-history-rock-pelicula-miercoles` |
+| Mié. 22/02 14:34:08-14:34:19 (15:34) | Edge | Busca «vlc» y descarga `C:\Users\Richard\Downloads\vlc-3.0.18-win64.exe` | `p5-autopsy-web-history-rock-pelicula-miercoles` |
 
 ![Web Search 20-21/02](../capturas/p5-autopsy-web-search-20-21feb.png)
 
@@ -473,12 +474,12 @@ Para cada pregunta: el artefacto, la herramienta y su versión, lo que hice, lo 
 
 **Segunda fuente**: *Web Search*, que se extrae de las URL de búsqueda, coincide en hora con *Web History*, que registra las páginas visitadas, en todas las franjas. Para el reproductor, `vlc-qt-interface.ini` y `ml.xspf` coinciden entre sí.
 
-**Conclusión de P5**: **sí**. Usó el portátil corporativo para fines personales **en horario de trabajo**, tomando como referencia de lunes a viernes de 9:00 a 18:00 en Madrid:
+**Conclusión de P5** (rehecha el 18/12, ver la corrección de arriba): **sí hubo uso personal** del portátil corporativo, en días laborables (horas de Madrid):
 - **martes 21/02/2023, de 14:11 a 18:51**: vídeos y noticias de **fútbol (FC Barcelona)**;
 - **miércoles 22/02/2023, de 15:11 a 18:00**: **música rock** en YouTube;
 - **miércoles 22/02 a las 15:29**: buscó la película ***Trabajo basura*** en webs para verla o descargarla e instaló el reproductor VLC.
 
-No consta que llegara a reproducir la película. También hay uso personal fuera de horario (noches del 20 y 21/02).
+También hay uso personal por la noche y de madrugada (20 y 21/02). **No se puede determinar si fue en horario de trabajo**, porque el encargo no da el horario de Richard. No consta que llegara a reproducir la película.
 
 ### P6 · Planes de viaje tras dejar la empresa
 
