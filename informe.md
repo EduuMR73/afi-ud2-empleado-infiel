@@ -94,14 +94,14 @@ En Cádiz, a 18 de diciembre de 2026.
 
 **Antecedentes aportados por el cliente, no comprobados por los peritos.** Richard Eduardo Warner, desarrollador del equipo de producto, dejó la empresa tras una discusión con su responsable. En el departamento se comentaba que podía haberse llevado información de los proyectos Ligueitor, Social Query y Palomitas. Alan, de sistemas, retiró el portátil e hizo una imagen de su disco. El equipo es de la empresa y, según InnovaTech, los empleados firman una política de uso que prohíbe conectar memorias USB, enviar información a cuentas externas y el uso personal, y que advierte de que los equipos pueden revisarse. No hemos visto el documento firmado.
 
-**Alcance.** El análisis se limita a las sospechas del correo, como pide la asesoría jurídica del cliente. Lo que pertenece a la vida privada de Richard y no responde a las preguntas no se describe. Los datos de terceros se reducen al mínimo: el destinatario de los correos del apartado 3.6 se nombra como «un tercero, Phy», sin su dirección; la dirección de bitcoin va truncada; no se transcriben la contraseña del fichero ni las cifras del sueldo.
+**Alcance.** El análisis se limita a las sospechas del correo, como pide la asesoría jurídica del cliente. Lo que pertenece a la vida privada de Richard y no responde a las preguntas no se describe. Los datos de terceros se reducen al mínimo: el destinatario de los correos del apartado 3.6 se nombra como «un tercero, Phy», sin su dirección; en este informe la dirección de bitcoin va truncada (completa solo consta en la captura de H19, fig. 68, y en las notas de trabajo, porque forma parte del hecho investigado); no se transcriben la contraseña del fichero ni las cifras del sueldo.
 
 **Limitaciones generales.**
 
 - El portátil es una máquina virtual de VirtualBox (H06, fig. 2). El equipo anfitrión no forma parte de la evidencia.
 - Windows se instaló el 20/02/2023 a las 18:30:01 UTC (H05, fig. 3), dos días antes del último uso. Lo anterior no está en la imagen y no consta por qué se instaló entonces.
 - La memoria USB y el Google Drive de Richard no forman parte de la evidencia. Solo se conocen las huellas que dejaron en el portátil.
-- La imagen no guarda la fecha en que se hizo. Se acota entre el último apagado (22/02/2023, 21:59:59 UTC, fig. 4) y la última modificación del fichero según el zip recibido (22:22:58 UTC, según el reloj del equipo de Alan, que no se puede comprobar) (H01).
+- La imagen no guarda la fecha en que se hizo. Se acota entre el último apagado (22/02/2023, 21:59:59 UTC; H02, fig. 4) y la última modificación del fichero según el zip recibido (22:22:58 UTC, según el reloj del equipo de Alan, que no se puede comprobar) (H01).
 - El encargo no indica el horario de trabajo de Richard. El apartado 3.5 da el día y la hora de cada hecho, sin clasificarlo como dentro o fuera de la jornada.
 - El equipo prueba qué se hizo con la cuenta `Richard`. Cuando este informe dice que «Richard» hizo algo, se refiere a la actividad de su cuenta, con el límite que explica el apartado 3.2.
 
@@ -345,14 +345,14 @@ Todas las horas están en UTC; entre paréntesis, la hora local del equipo, con 
 | 22/02 17:04:55 a 17:06:55 (18:04:55 a 18:06:55) | Instala 7-Zip; posible intento de abrir `E:\social-query.7z` sin la memoria | `Recent\E.lnk`; Prefetch de `7z.exe` | Autopsy, PECmd | H10, fig. 38 y 40 |
 | 22/02 20:27:50 a 20:27:52 (21:27:50 a 21:27:52) | Se abre de nuevo la pantalla de inicio de sesión de Google Drive | Opera, `History` | Autopsy | H20 y H23, fig. 79 |
 | 22/02 21:56:40 (22:56:40) | Cierre de sesión de `Richard` | `Security.evtx` | EvtxECmd | H02, fig. 4 |
-| 22/02 21:59:59 (22:59:59) | Último apagado del equipo | `System.evtx` | EvtxECmd | H01, fig. 4 |
+| 22/02 21:59:59 (22:59:59) | Último apagado del equipo | `System.evtx` | EvtxECmd | H02, fig. 4 |
 
 #### 4.1. Horas que no coinciden y a cuál se da más peso
 
 | Hecho | Horas en conflicto (UTC) | Se toma | Motivo |
 |---|---|---|---|
 | Aparición de `social-query.7z` | 17:05:58 y 00:27:21 a 00:27:26 | 00:27:21 a 00:27:26 | Las 17:05:58 son la creación del acceso directo en el portátil. El propio acceso directo guarda aparte las fechas del fichero, que son las de las 00:27 (H09, fig. 35) |
-| Cambio de nombre del equipo | 13:53:33 en el registro y 13:53:57 en los eventos | Las dos | No se contradicen: primero se escribe el nombre y después, tras el reinicio, los eventos empiezan a mostrarlo. Hasta las 13:53:40 siguen dando el antiguo (H04, fig. 27) |
+| Cambio de nombre del equipo | 13:53:33 en el registro y 13:53:57 en los eventos | Las dos | No se contradicen: primero se escribe el nombre y después, tras el reinicio, los eventos empiezan a mostrarlo. Hasta las 13:53:40 siguen dando el antiguo (H04; fig. 27 para el registro; el campo `Computer` de los eventos, sin captura) |
 | Último inicio de sesión | 13:55:18.368 en el SAM y 13:55:18.408 en los eventos | SAM | Son dos registros del mismo hecho, con 40 milésimas de diferencia (H02) |
 | Inicio del fútbol del lunes 20/02 | 19:11 y 18:43:30 | 18:43:30 | A las 19:11 se abren las primeras noticias; la búsqueda que las inicia es anterior (H22, fig. 48) |
 | Arranque de Opera en el último inicio | 42 s después de iniciar sesión y 14:06:04 | Sin resolver | No cambia la respuesta a P7 (H17) |
@@ -381,11 +381,11 @@ Algunas capturas muestran la hora local (CET) y no UTC. En este informe esas hor
 
 ### 7. Conclusiones
 
-1. El 20/02/2023 Richard negocia con «Tom» una compensación y conecta la memoria Kingston (H18, fig. 58; H07, fig. 1).
-2. En la madrugada del 22/02 le envía cuatro `pom.xml` de Social Query y después busca un vuelo (H18, fig. 62; H15, fig. 54).
-3. Esa tarde le manda el enlace a un fichero llamado `social-query.7z`, probablemente el de la memoria, y la contraseña (H19, fig. 68 y 69; H20, fig. 70).
-4. El 21 y el 22/02 hay también fútbol, rock y la búsqueda de una película (H12, fig. 41; H13 y H14, fig. 43).
-5. No está probado quién tecleaba, qué contiene el fichero, que Social Query sea de InnovaTech, quién es Tom ni que hubiera pago o descarga (H02, fig. 21; H18, fig. 63; H19, fig. 69; H20, fig. 70).
+1. El 20/02/2023 Richard plantea a «Tom» una compensación y, poco después, se conecta por primera vez al equipo la memoria Kingston (H18, fig. 58; H07, fig. 1).
+2. El martes 21/02, por la tarde, hay casi cinco horas de fútbol (H12, fig. 41).
+3. En la madrugada del 22/02 le envía cuatro `pom.xml` de Social Query y después busca un vuelo (H18, fig. 62; H15, fig. 54).
+4. Esa tarde le manda el enlace a un fichero llamado `social-query.7z`, probablemente el de la memoria, y la contraseña; después hay rock y la búsqueda de una película (H19, fig. 68 y 69; H20, fig. 70; H13 y H14, fig. 43).
+5. No está probado quién tecleaba ni quién conectó la memoria, qué contiene el fichero, que Social Query sea de InnovaTech, quién es Tom ni que hubiera pago o descarga (H02, fig. 21; H18, fig. 63; H19, fig. 69; H20, fig. 70).
 
 ### 8. Glosario
 
@@ -422,6 +422,8 @@ Algunas capturas muestran la hora local (CET) y no UTC. En este informe esas hor
 
 - Ley 1/2000, de 7 de enero, de Enjuiciamiento Civil, artículos 335.2 y 343.
 - NIST SP 800-86, *Guide to Integrating Forensic Techniques into Incident Response*, 2006.
+- Senturean (2019), entrada sobre análisis forense de memorias USB en Windows 10 (evento 1006 con capacidad 0 al retirar), https://www.senturean.com/posts/19_08_03_usb_storage_forensics_1/, leída en la copia de la Wayback Machine del 02/11/2024 (https://web.archive.org/web/20241102053024/https://www.senturean.com/posts/19_08_03_usb_storage_forensics_1/). Única fuente externa de la retirada de las 00:26:33 (3.4; H07).
+- Autopsy 4.23.1, código fuente, fichero `DataSourceIntegrityIngestModule.java` (rama `autopsy-4.23.1` del repositorio oficial, https://github.com/sleuthkit/autopsy), líneas 254 y 267 (A.6).
 
 ---
 
