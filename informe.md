@@ -296,7 +296,7 @@ Los correos están en el programa Thunderbird del portátil, en la cuenta person
 
 ### 4. Línea temporal
 
-Todas las horas están en UTC; entre paréntesis, la hora local del equipo, con el día local cuando cambia. `%USER%` abrevia `C:\Users\Richard`. La ruta completa de cada artefacto está en su ficha. Las filas cuya prueba dice «sin captura» se dan solo como contexto, para que la secuencia se entienda; no sostienen ninguna conclusión.
+Todas las horas están en UTC; entre paréntesis, la hora local del equipo, con el día local cuando cambia. `%USER%` abrevia `C:\Users\Richard`. La ruta completa de cada artefacto está en su ficha.
 
 | Fecha y hora UTC (local) | Qué hizo Richard o qué registra el equipo | Artefacto y ruta | Herramienta | Prueba |
 |---|---|---|---|---|
@@ -326,8 +326,8 @@ Todas las horas están en UTC; entre paréntesis, la hora local del equipo, con 
 | 22/02 00:30:01 y 00:30:12 (01:30:01 y 01:30:12) | Busca un monedero de bitcoin | Opera, `History` | Autopsy | H23, fig. 67 |
 | 22/02 00:32 a 00:36 (01:32 a 01:36) | Busca vuelo de Vigo a Las Palmas y hotel | Opera, `History` | Autopsy | H15, fig. 52 y 53 |
 | 22/02 00:40:17 (01:40:17) | Escribe a Phy sobre «unas vacaciones a costa del jefe» | Thunderbird, `Todos` | Autopsy | H16, fig. 55 |
-| 22/02 00:58:56 (01:58:56) | Apagado; la memoria no vuelve a constar | `System.evtx` | EvtxECmd | H07 (sin captura) |
-| 22/02 13:53:00 (14:53:00) | Intento fallido de acceso a la cuenta `Invitado`, deshabilitada, desde el Explorador de Windows de la sesión de `Richard`; sin dirección remota | `Security.evtx`, evento 4625 | EvtxECmd | H03 (sin captura) |
+| 22/02 00:58:50 a 00:58:56 (01:58:50 a 01:58:56) | Reinicio iniciado desde la cuenta `Richard` (evento 1074: «actualización (planeada)», tipo «Reinicio»); el sistema se detiene a las 00:58:56 (evento 13). La memoria no vuelve a constar | `System.evtx` | EvtxECmd | H07, fig. 85 |
+| 22/02 13:53:00 (14:53:00) | Intento fallido de acceso a la cuenta `Invitado`, deshabilitada, desde el Explorador de Windows de la sesión de `Richard`; sin dirección remota | `Security.evtx`, evento 4625 | EvtxECmd | H03, fig. 85 |
 | 22/02 13:53:33 a 13:53:57 (14:53:33 a 14:53:57) | El equipo pasa a llamarse LADRONERA | `SYSTEM`, `ComputerName`; `System.evtx` | Autopsy, EvtxECmd | H04, fig. 27 |
 | 22/02 13:55:18 (14:55:18) | Último inicio de sesión de `Richard` | `SAM`, `Users\000003E9`; `Security.evtx` | RECmd, EvtxECmd | H02, fig. 21 |
 | 22/02 13:59:03 (14:59:03) | Vuelve a buscar un monedero de bitcoin | Opera, `History` | Autopsy | H23, fig. 67 |
@@ -487,7 +487,7 @@ Las dos explicaciones del «failed» no compiten: cada una vale para su copia. E
 
 - **Dato.** En el SAM, el valor `F` de la clave `SAM\Domains\Account\Users\000003E9` (la cuenta `Richard`) tiene en el desplazamiento 0x38 los bytes `14 02`: flags 0x0214 = 0x0200 «la contraseña no caduca» + 0x0010 «cuenta normal» + 0x0004 «contraseña no obligatoria». Lo leyó Jesús con RegRipper (plugin `samparse`, dentro del módulo Recent Activity de Autopsy 4.23.1: «Password does not expire, Password not required») y decodificando a mano el valor `F` (fig. 25; notas de Jesús, P2, entradas de las 09:23 y 09:25). Los mismos bytes están en la salida de RECmd del valor `F` que recoge H02 (notas de Eduardo, entrada del 06/12 19:10 CET).
 - **Qué significa.** 0x0004 indica que Windows no exigía que la cuenta tuviera contraseña. No indica que no la tuviera.
-- **Datos en sentido contrario.** El registro de seguridad tiene tres eventos 4625 de inicio de sesión interactivo (tipo 2) contra `Richard` con contraseña incorrecta, el 20/02/2023 a las 18:38:35, 18:41:02 y 22:54:47 UTC (notas de Eduardo, entrada del 07/12 22:29 CET; H02). El SAM guarda ese último fallo en el campo 0x28 del valor `F`, «último intento fallido», 22:54:47.048 UTC, con 2 ms de diferencia (notas de Eduardo, entrada del 06/12 19:10 CET; H02). La cuenta tiene además un valor `ResetData` con preguntas de seguridad (misma entrada; la captura no se publica porque contiene datos de la cuenta ajenos al encargo).
+- **Datos en sentido contrario.** El registro de seguridad tiene tres eventos 4625 de inicio de sesión interactivo (tipo 2) contra `Richard` con contraseña incorrecta, el 20/02/2023 a las 18:38:35, 18:41:02 y 22:54:47 UTC (notas de Eduardo, entrada del 07/12 22:29 CET; H02; fig. 85). El SAM guarda ese último fallo en el campo 0x28 del valor `F`, «último intento fallido», 22:54:47.048 UTC, con 2 ms de diferencia (notas de Eduardo, entrada del 06/12 19:10 CET; H02). La cuenta tiene además un valor `ResetData` con preguntas de seguridad (misma entrada; la captura no se publica porque contiene datos de la cuenta ajenos al encargo).
 - **Lectura.** Estos datos son compatibles con que la cuenta tuviera contraseña. En las notas no consta una comprobación de si la contraseña guardada estaba vacía, así que no se afirma ni una cosa ni la otra (H02).
 
 ---
@@ -582,3 +582,4 @@ Todas las figuras están en la carpeta `capturas/` del repositorio del grupo.
 | 82 | Búsqueda de «ligueitor» y «palomitas» en la `$MFT`, sin resultados | [`p8-mft-busqueda-ligueitor-palomitas.png`](capturas/p8-mft-busqueda-ligueitor-palomitas.png) |
 | 83 | Hashes de cierre de la maestra y de la copia de Eduardo | [`custodia-cierre-maestra-copia-eduardo.png`](capturas/custodia-cierre-maestra-copia-eduardo.png) |
 | 84 | Hora de inicio y de fin de ese cálculo | [`custodia-cierre-fin-get-history-eduardo.png`](capturas/custodia-cierre-fin-get-history-eduardo.png) |
+| 85 | Reinicio del 22/02 a las 00:58 y los cuatro intentos de inicio de sesión fallidos (4625), en la salida de EvtxECmd | [`evtxecmd-reinicio-y-4625-eduardo.png`](capturas/evtxecmd-reinicio-y-4625-eduardo.png) |

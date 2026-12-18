@@ -2237,7 +2237,7 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 
 ## 3 · Cierre de la custodia
 
-[Pendiente: hashes finales de la maestra y de mi copia, comparados con los del principio.]
+~~[Pendiente: hashes finales de la maestra y de mi copia, comparados con los del principio.]~~ *Hecho el 18/12: ver la entrada «2026-12-18 11:09 CET» más abajo. Marcado el 18/12 a las 14:16 CET.*
 
 ### 2026-12-07 18:23 CET · Custodia · Copia de Sergio: hashes correctos y origen distinto de la maestra
 
@@ -2453,7 +2453,7 @@ foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
 - **Comprobación:** no me fío solo de la memoria. Copié el historial de todos los navegadores de mi equipo (Chrome: perfiles Default, Profile 1, Profile 2 e invitado; Opera GX; Edge) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query»: **0 coincidencias** en 7 830 URL. Las copias se borraron después de la consulta.
 - **Límite:** un historial se puede borrar, y no cubre otro equipo ni el móvil. Lo que consta es mi declaración y que en mi equipo no hay rastro.
 - **Declaración:** no abrí el enlace ni descargué el fichero.
-- **Confirmación de los otros tres (18/12, chat del grupo en Discord):** Jesús Alfonso Pedreño Domínguez, Sergio Estudillo Marabot y Mohammed Ghayat Zayoun declaran que no abrieron el enlace de Google Drive del correo de Richard ni descargaron el fichero. Con esto, lo que dice el informe (3.9 y apartado 5) consta para los cuatro peritos. **Límite:** es una declaración de cada uno; solo la mía está comprobada en el historial de los navegadores.
+- **Confirmación de los otros tres (18/12, chat del grupo en Discord):** Jesús Alfonso Pedreño Domínguez, Sergio Estudillo Marabot y Mohammed Ghayat Zayoun declaran que no abrieron el enlace de Google Drive del correo de Richard ni descargaron el fichero. Con esto, lo que dice el informe (3.9 y apartado 5) consta para los cuatro peritos. **Límite:** es una declaración de cada uno; ~~solo la mía está comprobada en el historial de los navegadores.~~ *Corrección del 18/12, 14:16 CET: Sergio también lo comprobó en el historial de sus navegadores (0 coincidencias en 5 640 URL; sus notas, sección 6, PR #19). Jesús y Mohammed solo lo declaran.*
 
 ### 2026-12-18 12:35 CET · Custodia · Datos del disco para el registro (modelo, serie y capacidad)
 
@@ -2484,3 +2484,13 @@ foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
 
 - **Versiones anuladas** (se conservan, no se borran): una v0 sin huecos de firma con nombre y una v1 en la que la firma de Jesús no decía de quién era. Se rehízo la plantilla para que cada hueco lleve el nombre de quien firma.
 - **Límite:** una firma dibujada no protege el PDF como una firma con certificado. Lo que lo protege es la cadena: cualquiera puede recalcular el SHA-256 del fichero del repositorio y compararlo con el de esta tabla.
+
+### 2026-12-18 14:18 CET · P2 y P3 (H02, H03 y H07) · Captura de los 4625 y del reinicio de las 00:58 del 22/02
+
+- **Pregunta:** el informe usaba sin captura tres datos: los tres 4625 contra `Richard` del 20/02 (A.7), el 4625 contra `Invitado` del 22/02 a las 13:53:00 (línea temporal) y el «apagado» de las 00:58:56 del 22/02. El enunciado dice que un hallazgo sin captura no sirve como prueba.
+- **Por qué así:** sobre la salida de EvtxECmd ya exportada (`E:\Casos\traidor\salidas\evtxecmd\eventos-system-security.csv`), sin abrir la imagen. El cierre de la custodia de las 11:09 sigue valiendo.
+- **Comando** (Windows PowerShell 5.1.26100.9818): `Import-Csv` del CSV, filtrado por canal y `EventRecordId` (System 984 y 997; Security 757, 929, 1551 y 3061), con `Format-Table`. `Get-Date` al empezar: 14:18:06.
+- **Resultado:** los tres 4625 contra `Richard` (LogonType 2, «bad username or authentication information») a las 18:38:35, 18:41:02 y 22:54:47 UTC del 20/02; el 4625 contra `Invitado` (LogonType 3, «account restriction») desde `DESKTOP-DSPL6QV\Richard` a las 13:53:00 UTC del 22/02; el **1074** a las 00:58:50 UTC del 22/02, «A user initiated a system restart», usuario `DESKTOP-DSPL6QV\Richard`, «Reason: Sistema operativo: actualización (planeada) · Type: Reinicio»; y el 13, «OS was shutdown», a las 00:58:56.
+- **Corrección:** lo de las 00:58:56 **no fue un apagado, sino un reinicio** iniciado desde la cuenta `Richard` (1074). El informe decía «Apagado»; corregido en la línea temporal.
+- **Captura:** `capturas/evtxecmd-reinicio-y-4625-eduardo.png` (pantalla completa, reloj de Windows 14:18 del 18/12/2026), fig. 85 del informe. SHA-256 `10695b8024d43e7b85deb7d76343213345ce09d2524be79566020d820e4c25b0`.
+
