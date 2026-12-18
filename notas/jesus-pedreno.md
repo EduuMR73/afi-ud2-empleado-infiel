@@ -439,26 +439,27 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
 - 13:45 · Autopsy > Data Artifacts > **Web Search (80)**, ordenado por *Date Accessed* (horas en CET).
   Fuentes: historial de Opera y Edge (`History`) y de Firefox (`places.sqlite`, *FireFox Analyzer*).
   Capturas: `capturas/p6-web-search-1.png`, `capturas/p6-web-search-2.png`.
-- Calendario: el 20/02/2023 fue **lunes**, el 21 martes y el 22 miércoles, todos laborables. El
-  enunciado no da el horario de Richard. **Supuesto:** jornada de oficina de lunes a viernes, de 9:00 a
-  18:00. Además, la política de la empresa prohíbe usar el equipo para fines personales a cualquier hora.
+- Calendario: el 20/02/2023 fue **lunes**, el 21 martes y el 22 miércoles. El
+  enunciado no da el horario de Richard, así que se anota el día y la hora de cada hecho, sin clasificarlo
+  como dentro o fuera de su jornada. Según InnovaTech, su política prohíbe usar el equipo para fines
+  personales, sin limitarlo a una franja horaria.
 - Búsquedas relacionadas con lo que pregunta el cliente (fútbol, rock, películas):
 
-| Fecha y hora (CET) | Navegador | Búsqueda | Tema | ¿En horario? |
-|---|---|---|---|---|
-| 20/02 23:55:59 | Opera (YouTube) | heavy metal classics | Rock | No |
-| **21/02 14:13:47** | Opera (Google) | barsa | Fútbol (FC Barcelona) | **Sí** |
-| **21/02 14:29:31** | Opera (YouTube) | spider cule | Fútbol (canal de aficionados del Barça) | **Sí** |
-| 22/02 00:19:55 | Opera (Google) | elmundo deportivo | Fútbol (diario deportivo) | No |
-| 22/02 01:09:14 | Opera (YouTube) | classic rock playlist 60s 70s and 80s and 90s | Rock | No |
-| **22/02 15:11:02** | Opera (Google) | youtube (varias entradas) | Acceso a YouTube | **Sí** |
-| **22/02 15:11:19** | Opera (YouTube) | rock songs | Rock | **Sí** |
-| **22/02 15:11:26** | Opera (YouTube) | rock playlist | Rock | **Sí** |
-| **22/02 15:29:30** | Firefox (Google) | trabajo basura español download | Película: *Trabajo basura* es el título en España de *Office Space* (1999) | **Sí** |
-| **22/02 15:34:08** | Edge (Bing) | vlc | Reproductor de vídeo, 4 minutos después | **Sí** |
+| Fecha y hora (CET) | Navegador | Búsqueda | Tema |
+|---|---|---|---|
+| 20/02 23:55:59 | Opera (YouTube) | heavy metal classics | Rock |
+| 21/02 14:13:47 | Opera (Google) | barsa | Fútbol (FC Barcelona) |
+| 21/02 14:29:31 | Opera (YouTube) | spider cule | Fútbol (canal de aficionados del Barça) |
+| 22/02 00:19:55 | Opera (Google) | elmundo deportivo | Fútbol (diario deportivo) |
+| 22/02 01:09:14 | Opera (YouTube) | classic rock playlist 60s 70s and 80s and 90s | Rock |
+| 22/02 15:11:02 | Opera (Google) | youtube (varias entradas) | Acceso a YouTube |
+| 22/02 15:11:19 | Opera (YouTube) | rock songs | Rock |
+| 22/02 15:11:26 | Opera (YouTube) | rock playlist | Rock |
+| 22/02 15:29:30 | Firefox (Google) | trabajo basura español download | Película: *Trabajo basura* es el título en España de *Office Space* (1999) |
+| 22/02 15:34:08 | Edge (Bing) | vlc | Reproductor de vídeo, 4 minutos después |
 
-- Lectura provisional: hay búsquedas de fútbol, de rock y de una película **dentro del horario
-  supuesto** el 21 y el 22/02, y la secuencia del 22/02 (película a las 15:29 y reproductor VLC a las
+- Lectura provisional: hay búsquedas de fútbol, de rock y de una película
+  el 21 y el 22/02, y la secuencia del 22/02 (película a las 15:29 y reproductor VLC a las
   15:34) apunta a descargar una película y verla. **Falta la segunda fuente:** Web History (visitas
   reales), Web Downloads (¿se bajó la película?, ¿VLC?) y ficheros de vídeo o audio en File Types.
 - Búsquedas de trabajo (no son uso personal): `stackoverflow java integer equals` y `eclipse download`
@@ -484,8 +485,8 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
     `phumpauk.com`, típicas de webs de vídeo en streaming (y anuncios emergentes, como `etoro.com` a las 15:39).
     Captura: `capturas/p5-web-history-rebeldemule.png`.
   - **Fútbol.** Opera, `sport.es`: noticias del Barça, el PSG y la Champions (22/02 00:28) y, sobre todo,
-    **22/02 de 17:26:50 a 17:31:28 CET** (portada "SPORT | Noticias del Barça…", lesión de Dembélé, Neymar…),
-    dentro del horario supuesto. Además, `mundo deportivo` buscado en Google y la portada de *Mundo Deportivo*
+    **22/02 de 17:26:50 a 17:31:28 CET** (portada "SPORT | Noticias del Barça…", lesión de Dembélé, Neymar…).
+    Además, `mundo deportivo` buscado en Google y la portada de *Mundo Deportivo*
     ("FC Barcelona: Última Hora…") el **20/02 a las 19:43–19:44**. Captura: `capturas/p5-web-history-sport.png`;
     Mundo Deportivo en `capturas/p6-web-history-vueling-2.png`.
   - **Rock.** Las búsquedas de YouTube de Web Search (22/02 15:11) aparecen también en el historial
@@ -498,7 +499,8 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
   - **Películas:** el miércoles 22/02, búsqueda de *Trabajo basura* a las 15:29:30, visita a la ficha de la
     película en un foro de descargas a las 15:29:37 y descarga de VLC a las 15:34:19.
 
-  Todo en horario laboral, y con más actividad del mismo tipo fuera de él. Fuentes: Web Search, Web History y
+  Hay más actividad del mismo tipo a otras horas (tabla de búsquedas). No se puede determinar si fue en
+  horario de trabajo, porque el enunciado no da el de Richard. Fuentes: Web Search, Web History y
   Web Downloads, extraídos de los historiales de tres navegadores distintos.
 - Pendiente para cerrar: File Types → Videos/Audio (¿el fichero de la película?), y la ruta, MACB y MD5 de los
   ficheros de historial para las fichas.
@@ -535,7 +537,7 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
   - Lectura P5: la película se buscó (15:29:30), se abrió su ficha en un foro de descargas (15:29:37) y se descargó VLC
     (15:34:19), pero **no consta que la película llegara al disco**. Pudo verse en streaming (redirecciones a `hqq.to`
     15:39–15:41), borrarse o no completarse. Hay un `Sin confirmar 517097.crdownload` (descarga de Chromium sin
-    terminar), de contenido desconocido. Esto no cambia la conclusión de uso personal en horario laboral (las
+    terminar), de contenido desconocido. Esto no cambia la conclusión de uso personal (las
     búsquedas y visitas sí están probadas), pero el informe no debe decir que "vio" ni que "descargó" la película.
 
 ### 6. Viaje
@@ -904,7 +906,7 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
     de compraventa de bitcoin. Suma a P8 (cobro en bitcoin).
   - 22/02 **17:36:39–18:00:45**, vídeos de YouTube: "Foo Fighters - The Pretender" (17:36:39 y 17:36:43), "The Cure -
     Boys Don't Cry" (17:44:59), "No Doubt - Don't Speak" (17:47:52), "u2 - vertigo" (17:53:12), "Evanescence - Going
-    Under" (17:56:51), "Rammstein - Engel (Making Of)" (18:00:45). **Rock en horario laboral**: ya no solo búsquedas,
+    Under" (17:56:51), "Rammstein - Engel (Making Of)" (18:00:45). **Rock**: ya no solo búsquedas,
     sino vídeos concretos. Añadido a 3.5, a la línea temporal y a H-05b.
 
 - **05:32:37 · Fin de la ingesta**, según `Log/autopsy.log.0`: "Finished all ingest tasks for ingest job … Ingest job 0
