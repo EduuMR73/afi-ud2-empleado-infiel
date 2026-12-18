@@ -43,6 +43,7 @@ Se declaran tal como ocurrieron. El custodio las recoge también en el registro 
 2. **Solo lectura.** `traidor.img` no se marcó como solo lectura después de descomprimirla.
 3. **Hash al descomprimir.** El 27/11 solo se verificó el SHA-256 del zip, no el de la imagen. El primer hash de la imagen es el SHA-256 del 04/12 (≈17:57 UTC); el MD5 y el SHA-1 son del 09/12 (≈12:55 UTC).
 4. **Caso de prueba en Autopsy.** El 04/12, antes de tener el enunciado del P03, cargué la imagen en un caso de prueba de Autopsy que después borré. El SHA-256 de ese día se calculó **antes** de abrir ese caso de prueba. El caso del proyecto, `AFI-MohammedGhayat-P03`, se creó el 09/12 a las 18:28 UTC, después de calcular los tres hashes.
+   *Aclaración (16/12):* según recuerdo, el 04/12 calculé el SHA-256 de `traidor.img` antes de abrir la imagen en el caso de prueba, pero **de ese cálculo no hay captura**. La única captura de ese día, `p1-copia-sha256-moha.png` (17:57 UTC), es posterior a abrir el caso de prueba: justo antes del hash, el `Remove-Item` de la carpeta del caso falla porque `autopsy.db` está en uso, y detrás se ve Autopsy abierto. Por tanto, el primer hash de mi copia **con prueba** es posterior a abrirla en Autopsy.
 
 **Efecto sobre la evidencia: ninguno.** Los tres hashes de mi copia coinciden con los de la maestra y no cambiaron hasta el cierre (ver «Cierre de la custodia de mi copia»), así que la copia es idéntica bit a bit a la maestra. Lo que se pierde con estas diferencias es trazabilidad (no hay hash de la imagen entre el 27/11 y el 04/12), no integridad.
 
@@ -255,7 +256,7 @@ Con esto, la última conexión consta en tres artefactos distintos: *USB Device 
 
 ## Pregunta 5 · Uso personal en horario de trabajo
 
-**Horas de trabajo (UTC):** 10/12 09:20–09:22 *Web Search* · 09:27 *Web Downloads* (VLC) · 09:34–09:36 *Web History* (cine24h.net, hqq.to, VLC) · 11:51–11:57 decisión sobre el horario laboral (el enunciado no lo da) · 12:34 caché de Opera (`f_000170`, `f_000176`). 14/12 18:45–18:53 bloques completos del martes y del miércoles en *Web History*; se adopta el criterio de horario del anexo del grupo.
+**Horas de trabajo (UTC):** 10/12 09:20–09:22 *Web Search* · 09:27 *Web Downloads* (VLC) · 09:34–09:36 *Web History* (cine24h.net, hqq.to, VLC) · 12:34 caché de Opera (`f_000170`, `f_000176`). 14/12 18:45–18:53 bloques completos del martes y del miércoles en *Web History*.
 
 **Artefactos:** historiales de navegación del perfil de Richard:
 - Opera: `Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History`
@@ -323,19 +324,21 @@ Capturas: [`p5-cache-opera-f000170-moha.png`](../capturas/p5-cache-opera-f000170
 
 **Observación:** entre las 14:31 y las 14:37 UTC del 22/02 también navegó por `amazon.es` buscando discos duros de 10 TB y SSD NVMe de 4 TB. No es ninguno de los tres temas de la pregunta; se anota por si es relevante para la P8.
 
-**Criterio de horario laboral (acordado con el anexo del grupo).** El enunciado no da el horario de Richard. Se evalúan dos jornadas habituales de lunes a viernes, en hora local: **intensiva de 08:00 a 15:00** y **partida de 09:00 a 18:00 con comida de 14:00 a 15:00**. Si InnovaTech aporta el horario real, solo hay que reclasificar esta tabla.
+**Horario de trabajo.** El encargo no da el horario de Richard, así que no se supone ninguno: se da el día y la hora de cada hecho, en UTC y en hora local, sin clasificarlo como dentro o fuera de la jornada. Si era tiempo de trabajo no se puede determinar; tiene que facilitar el horario real InnovaTech.
 
-| Hora local | Actividad | Jornada intensiva (08–15) | Jornada partida (09–18, comida 14–15) |
-|---|---|---|---|
-| lun 20/02 19:43 y 23:55 | Mundo Deportivo; heavy metal en YouTube | Fuera | Fuera |
-| mar 21/02 14:11–18:51 | Fútbol: Marca, Sport y vídeos del Barça (casi 5 h) | **Dentro de 14:11 a 15:00** | Comida de 14:11 a 15:00; **dentro de 15:00 a 18:00**; fuera después |
-| mié 22/02 00:19 y 01:09 | El Mundo Deportivo; rock clásico | Fuera | Fuera |
-| mié 22/02 15:11–18:00 | Rock en YouTube (casi 3 h) | Fuera | **Dentro** |
-| mié 22/02 15:29–15:41 | Búsqueda de la película, ficha en cine24h.net, VLC | Fuera | **Dentro** |
+| Día | UTC (hora local) | Actividad |
+|---|---|---|
+| lun 20/02 | 18:43:30 (19:43) | Búsqueda «mundo deportivo» |
+| lun 20/02 | 22:55:59 (23:55) | Búsqueda «heavy metal classics» |
+| mar 21/02 | 13:11:19-17:51:57 (14:11-18:51) | Fútbol: Marca, Sport y vídeos del Barça (casi 5 h) |
+| mar 21/02 | 23:19:55 (mié 00:19) | Búsqueda «elmundo deportivo» |
+| mié 22/02 | 00:09:14 (01:09) | Lista de rock clásico |
+| mié 22/02 | 14:11:02-17:00:45 (15:11-18:00) | Rock en YouTube (casi 3 h) |
+| mié 22/02 | 14:29:30-14:41:12 (15:29-15:41) | Búsqueda de la película, ficha en cine24h.net, VLC |
 
-**Matiz:** a las 15:25:57 hora local del miércoles (14:25:57 UTC), Richard escribe que acaba de decirle al jefe que se va (P6). Casi todo el rock y la película son posteriores, y no consta si después de eso seguía trabajando. El dato más sólido de uso personal en horario de trabajo es el del **martes por la tarde**.
+**Matiz:** a las 14:25:57 UTC (15:25:57 hora local) del miércoles, Richard escribe que acaba de decirle al jefe que se va (P6). Casi todo el rock y la película son posteriores, y no consta si después de eso seguía trabajando. El lunes y el martes aún no había dicho que se iba.
 
-**Respuesta:** **Richard usó el portátil de la empresa para fines personales** en los tres temas: **fútbol** (prensa deportiva y vídeos del Barça), **rock** (listas de rock y heavy metal en YouTube) y **películas** (buscó *Trabajo basura* para descargarla o verla en línea, abrió su ficha en `cine24h.net` e instaló VLC; no consta que la viera). Toda la navegación personal se hizo con **Opera**, salvo la película, que buscó con Firefox (y VLC con Edge). Como no se dispone de su horario, no se puede afirmar con certeza que fuera en horario de trabajo. Pero con cualquiera de las dos jornadas habituales, **el martes 21/02 dedicó entre 49 min y 3 h de horario laboral al fútbol**. Con jornada partida, el miércoles 22/02 también dedicó al rock y a la película casi toda la tarde, en su mayoría después de anunciar que se iba.
+**Respuesta:** **Richard usó el portátil de la empresa para fines personales** en los tres temas: **fútbol** (prensa deportiva y vídeos del Barça), **rock** (listas de rock y heavy metal en YouTube) y **películas** (buscó *Trabajo basura* para descargarla o verla en línea, abrió su ficha en `cine24h.net` e instaló VLC; no consta que la viera), en los días y horas de la tabla anterior. Toda la navegación personal se hizo con **Opera**, salvo la película, que buscó con Firefox (y VLC con Edge). **Si fue en horario de trabajo no se puede determinar**, porque el encargo no da el horario de Richard.
 
 ## Pregunta 6 · Planes de viaje
 
