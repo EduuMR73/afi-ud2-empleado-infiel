@@ -2228,7 +2228,8 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Lectura:**
   - **Hecho:** en la `$MFT` de C: no hay ningún fichero ni carpeta con «ligueitor» o «palomitas» en el nombre o en la ruta, ni entre los ficheros en uso ni entre las 721 entradas borradas.
   - **Límite:** no cubre ficheros con otro nombre, entradas de la `$MFT` ya reutilizadas, el contenido de los ficheros, ni otras unidades (la memoria USB no se entregó).
-- **Captura:** `capturas/p8-mft-busqueda-ligueitor-palomitas.png` [PENDIENTE: repetir en PowerShell con el reloj a la vista].
+- **Repetición con captura** (18/12, 12:07:53 → 12:08:48 CET, Windows PowerShell 5.1, `Select-String -SimpleMatch`, sin distinguir mayúsculas): `ligueitor` 0 · `palomitas` 0 · `social-query` 5. El mismo resultado con una segunda herramienta.
+- **Captura:** `capturas/p8-mft-busqueda-ligueitor-palomitas.png` (pantalla completa: comando, los tres recuentos y el reloj de Windows).
 - **Siguiente:** completar la segunda fuente de H24 cuando la ficha pase al anexo.
 
 ---
