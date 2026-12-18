@@ -9,7 +9,7 @@ Análisis Forense Informático · UD2 · IES Rafael Alberti · Grupo 4
 | Integrante | GitHub | Papel |
 |---|---|---|
 | Eduardo Francisco Moreno Rodríguez | [@EduuMR73](https://github.com/EduuMR73) | **Custodio de la evidencia** |
-| Jesús Pedreño Domínguez | [@JesusDev-code](https://github.com/JesusDev-code) | Analista |
+| Jesús Alfonso Pedreño Domínguez | [@JesusDev-code](https://github.com/JesusDev-code) | Analista |
 | Sergio Estudillo Marabot | [@Sestmar](https://github.com/Sestmar) | Analista |
 | Mohammed Ghayat Zayoun | [@mohamedzy37](https://github.com/mohamedzy37) | Analista |
 
