@@ -2404,3 +2404,50 @@ $ python -I -P scripts\leer_cache_chromium.py autopsy\AFI-EduardoMoreno-P03\Expo
 - **Línea del registro (completa):** copia de Sergio Estudillo, `D:\P03\autopsy\traidor.img\traidor.img`. Verificada contra la maestra al recibirla (04/12 a las 13:30:45 CET) y al cierre (**definitivo: 16/12 a las 12:03:50 CET, 11:03:50 UTC**). El anterior, del 07/12 a las 17:50:11 CET, no cubre su trabajo de las 18:00–18:32. Desviaciones: la copia no sale de la maestra (nota del 07/12 a las 18:23), y trabajó con la imagen después de su primer cierre, corregido con el cierre definitivo.
 - **Revisión:** aprobé su PR #6 a las 12:10 CET; falta una segunda aprobación.
 - **Siguiente:** pasarlo al `.docx` del registro. Solo queda abierto el cierre de la maestra y de mi copia de trabajo.
+
+### 2026-12-18 11:09 CET · Custodia · Cierre de la maestra y de mi copia de trabajo
+
+- **Pregunta:** Custodia (registro: hashes de cierre de la maestra y de cada copia).
+- **Por qué ahora:** es lo último que se le hace a la imagen. Antes revisé uno a uno los pendientes del informe y del anexo, y ninguno necesita abrir mi copia: todos se resuelven con notas, capturas o salidas ya exportadas (la búsqueda de H24 se hizo sobre `mft.csv`). Si después hiciera falta volver a la imagen, este cierre ya no la cubriría y habría que repetirlo.
+- **Antes de calcular:** Autopsy cerrado; nadie más usa `E:`.
+- **Esperaba:** los mismos tres hashes del 04/12 en las dos imágenes.
+- **Comando** (Windows PowerShell 5.1.26100.9818, una sola ejecución; la hora de cada línea es la de **inicio** de ese hash):
+
+```
+$f = 'E:\Casos\traidor\img\traidor.img','E:\Casos\traidor\trabajo\traidor-trabajo-eduardo.img'
+foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
+  "{0}  {1,-6} {2}  {3}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $a, (Get-FileHash $x -Algorithm $a).Hash, $x } }
+-> 2026-12-18 11:09:45  MD5    DFDFBA2231E3FA409676B1B737474288  maestra
+-> 2026-12-18 11:17:41  SHA1   F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C  maestra
+-> 2026-12-18 11:25:33  SHA256 66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B  maestra
+-> 2026-12-18 11:33:26  MD5    DFDFBA2231E3FA409676B1B737474288  copia
+-> 2026-12-18 11:42:28  SHA1   F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C  copia
+-> 2026-12-18 11:50:37  SHA256 66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B  copia
+-> Inicio 11:09:44 · Fin 11:58:44 CET (Get-History: StartExecutionTime y EndExecutionTime del mismo comando,
+   captura capturas/custodia-cierre-fin-get-history-eduardo.png, con el reloj a la vista)
+-> Captura: capturas/custodia-cierre-maestra-copia-eduardo.png (pantalla completa: las dos rutas, los seis hashes y el reloj de Windows, 12:01 del 18/12/2026)
+```
+
+| Parte del comando | Qué hace |
+|---|---|
+| `$f = '…','…'` | Lista de las dos imágenes: la maestra y mi copia de trabajo |
+| `foreach ($a in 'MD5','SHA1','SHA256')` | Calcula los tres algoritmos sobre cada imagen |
+| `Get-Date -Format …` | Anota la hora (del reloj del sistema, CET) en que empieza cada cálculo |
+| `(Get-FileHash $x -Algorithm $a).Hash` | Devuelve solo el valor, entero (el 04/12 la tabla de PowerShell lo cortó) |
+
+- **Comparación** (carácter a carácter con los del 04/12, nota de las 12:16 y 12:52 CET y nota de la copia de las 13:20 CET):
+  - Maestra: MD5 ✓ · SHA-1 ✓ · SHA-256 ✓
+  - Copia de trabajo: MD5 ✓ · SHA-1 ✓ · SHA-256 ✓
+- **Lectura:**
+  - **Hecho:** los seis hashes coinciden carácter a carácter con los del 04/12. La maestra y mi copia de trabajo no cambiaron en un solo bit entre el 04/12 y el cierre.
+  - **Por qué importa:** cierra la cadena de custodia. Todo lo que el grupo analizó sale de una evidencia que se mantuvo íntegra de principio a fin.
+- **Línea del registro:** fila de cierre, 18/12/2026 de 11:09:44 a 11:58:44 CET (10:09:44 a 10:58:44 UTC), custodio Eduardo Francisco Moreno Rodríguez. Con esto quedan cerradas las cinco imágenes: la maestra, mi copia y las copias de Jesús (06/12, repetido el 08/12), Mohammed (16/12) y Sergio (16/12).
+- **Siguiente:** pasarlo al registro (`.docx` → PDF firmado, `registro-custodia.pdf`) y decidir el destino final de la evidencia.
+
+### 2026-12-18 12:10 CET · P8 · No abrí el enlace de Google Drive de Richard
+
+- **Pregunta:** P8 (el informe dice que no se descargó el fichero de Drive y que no se probó la contraseña, H19).
+- **Por qué:** el enlace está en un correo de la imagen, pero el fichero está en una cuenta personal de Richard, fuera de la evidencia entregada, y el encargo no autoriza a acceder a ella. Abrirlo sería salir del alcance y, además, dejaría rastro en una cuenta ajena.
+- **Comprobación:** no me fío solo de la memoria. Copié el historial de todos los navegadores de mi equipo (Chrome: perfiles Default, Profile 1, Profile 2 e invitado; Opera GX; Edge) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query»: **0 coincidencias** en 7 830 URL. Las copias se borraron después de la consulta.
+- **Límite:** un historial se puede borrar, y no cubre otro equipo ni el móvil. Lo que consta es mi declaración y que en mi equipo no hay rastro.
+- **Declaración:** no abrí el enlace ni descargué el fichero.
