@@ -2451,3 +2451,17 @@ foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
 - **Comprobación:** no me fío solo de la memoria. Copié el historial de todos los navegadores de mi equipo (Chrome: perfiles Default, Profile 1, Profile 2 e invitado; Opera GX; Edge) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query»: **0 coincidencias** en 7 830 URL. Las copias se borraron después de la consulta.
 - **Límite:** un historial se puede borrar, y no cubre otro equipo ni el móvil. Lo que consta es mi declaración y que en mi equipo no hay rastro.
 - **Declaración:** no abrí el enlace ni descargué el fichero.
+
+### 2026-12-18 12:35 CET · Custodia · Datos del disco para el registro (modelo, serie y capacidad)
+
+- **Pregunta:** Custodia (la plantilla pide «marca, modelo, n.º de serie, capacidad» de la evidencia, y el registro tenía ese hueco).
+- **Fuente:** la salida de EvtxECmd 1.0.0.1 del 06/12 (`salidas\evtxecmd\partition-diagnostic.csv`, SHA-256 `063febcf271d07a6db1cb6c83c0c9e0c240d35b12c193120a555752351ac240d`), que sale de `Microsoft-Windows-Partition%4Diagnostic.evtx` exportado de la imagen. Ya la usé para la P4 (entrada de los eventos 1006). **No se abre la imagen.**
+- **Dato** (evento 1006, EventRecordId 1, 2023-02-20 18:27:26 UTC, el primer arranque; los otros arranques dan lo mismo):
+  ```
+  Model: VBOX HARDDISK · Manufacturer: NULL · SCSI SerialNumber: VB6a427ceb-3c24bfd6 · Capacity: 53687091200
+  ```
+- **Lectura:**
+  - **Hecho:** el disco del equipo es un disco virtual de VirtualBox, con n.º de serie `VB6a427ceb-3c24bfd6`. Su capacidad, 53 687 091 200 bytes, es **exactamente** el tamaño de `traidor.img`: la imagen es el disco entero, sin que falte ni sobre un byte.
+  - **Coherente con:** las Guest Additions de VirtualBox instaladas desde el 20/02 a las 18:37:47 y `VBoxTray` en el arranque automático (entradas anteriores).
+  - **No prueba:** nada del equipo físico que lo ejecutaba. La entrega no da esos datos.
+- **Registro:** completado el campo «Descripción» de la evidencia con estos valores.
