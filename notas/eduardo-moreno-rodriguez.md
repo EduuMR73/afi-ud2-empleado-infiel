@@ -2453,6 +2453,7 @@ foreach ($x in $f) { foreach ($a in 'MD5','SHA1','SHA256') {
 - **Comprobación:** no me fío solo de la memoria. Copié el historial de todos los navegadores de mi equipo (Chrome: perfiles Default, Profile 1, Profile 2 e invitado; Opera GX; Edge) y busqué el identificador del fichero (`1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`) y «social-query»: **0 coincidencias** en 7 830 URL. Las copias se borraron después de la consulta.
 - **Límite:** un historial se puede borrar, y no cubre otro equipo ni el móvil. Lo que consta es mi declaración y que en mi equipo no hay rastro.
 - **Declaración:** no abrí el enlace ni descargué el fichero.
+- **Confirmación de los otros tres (18/12, chat del grupo en Discord):** Jesús Alfonso Pedreño Domínguez, Sergio Estudillo Marabot y Mohammed Ghayat Zayoun declaran que no abrieron el enlace de Google Drive del correo de Richard ni descargaron el fichero. Con esto, lo que dice el informe (3.9 y apartado 5) consta para los cuatro peritos. **Límite:** es una declaración de cada uno; solo la mía está comprobada en el historial de los navegadores.
 
 ### 2026-12-18 12:35 CET · Custodia · Datos del disco para el registro (modelo, serie y capacidad)
 
