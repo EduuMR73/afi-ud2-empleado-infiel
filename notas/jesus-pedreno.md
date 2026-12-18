@@ -438,7 +438,7 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
 
 - 13:45 · Autopsy > Data Artifacts > **Web Search (80)**, ordenado por *Date Accessed* (horas en CET).
   Fuentes: historial de Opera y Edge (`History`) y de Firefox (`places.sqlite`, *FireFox Analyzer*).
-  Capturas: `capturas/p6-web-search-1.png`, `capturas/p6-web-search-2.png`.
+  Capturas: `capturas/p8-web-search-monedero-bitcoin.png`, `capturas/p6-web-search-2.png`.
 - Calendario: el 20/02/2023 fue **lunes**, el 21 martes y el 22 miércoles. El
   enunciado no da el horario de Richard, así que se anota el día y la hora de cada hecho, sin clasificarlo
   como dentro o fuera de su jornada. Según InnovaTech, su política prohíbe usar el equipo para fines
@@ -861,7 +861,7 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
 - Hasta las 16:00 aprox. · **Marcadas las 62 capturas** (comprobado: ninguna del repo es ya idéntica a su original).
   Todas revisadas visualmente, y corregidas cuando las etiquetas se pisaban (USBSTOR 0064–0067, valor F del SAM, Run).
   - **Tapado (regla del cliente; el repositorio será público):** búsquedas y visitas privadas sin relación con el encargo:
-    Twitter, prensa del corazón, compras y un vídeo de YouTube ajeno al caso, en `p6-web-search-1`,
+    Twitter, prensa del corazón, compras y un vídeo de YouTube ajeno al caso, en `p8-web-search-monedero-bitcoin`,
     `p6-web-history-vueling`, `-vueling-2` y `-edreams`. Se indica en el pie de cada una. Lo relevante (fútbol, rock,
     película, viaje, Drive, bitcoin) no se tapa.
   - Pies verificados contra estas notas. Errores corregidos al revisar: en `p0-hash-maestra` quité "antes de abrirla",
@@ -901,7 +901,7 @@ Equipo de análisis: sobremesa, Windows 11 Pro (10.0.26300). Horas del equipo de
 - 00:41 · Comprobado que **no está colgada**: `autopsy64.exe` pasa de 30:59:29 a 30:59:43 de CPU en unos 6 s (más de dos
   núcleos ocupados), con 6,3 GB de memoria, y Solr recibe actualizaciones en ese mismo minuto (`solr.log`, 23:41 UTC =
   00:41 CET). Decisión: no cerrar Autopsy, porque se perdería lo indexado.
-- 00:40 · Hallazgos nuevos en Web History (Opera), al revisar la lista. Captura: `capturas/p5-web-history-youtube-rock.png`.
+- 00:40 · Hallazgos nuevos en Web History (Opera), al revisar la lista. Captura: `capturas/p8-web-history-btc-direct.png`.
   - 22/02 **17:31:42** `https://my.btcdirect.eu/es-es/inscribirse` ("Iniciar sesión"): registro en BTC Direct, plataforma
     de compraventa de bitcoin. Suma a P8 (cobro en bitcoin).
   - 22/02 **17:36:39–18:00:45**, vídeos de YouTube: "Foo Fighters - The Pretender" (17:36:39 y 17:36:43), "The Cure -
